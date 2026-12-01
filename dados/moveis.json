@@ -4,439 +4,494 @@
       "name": "CONSULT. INDIF. 01",
       "floor": "terreo",
       "kind": "consultorio",
-      "rect": [
-        17.95,
-        21.35,
-        13.86,
-        17.08
-      ],
-      "area": 10.95,
-      "moveis": [
+      "x0": 17.95,
+      "x1": 21.35,
+      "z0": 13.86,
+      "z1": 17.08,
+      "items": [
         "mesa",
-        "cadeira"
+        "cadeira_braco",
+        "cadeira",
+        "maca",
+        "armario_baixo",
+        "planta"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "CONSULT. INDIF. 02",
       "floor": "terreo",
       "kind": "consultorio",
-      "rect": [
-        21.46,
-        24.85,
-        13.86,
-        17.08
-      ],
-      "area": 10.92,
-      "moveis": [
+      "x0": 21.46,
+      "x1": 24.85,
+      "z0": 13.86,
+      "z1": 17.08,
+      "items": [
         "mesa",
-        "cadeira"
+        "cadeira_braco",
+        "cadeira",
+        "maca",
+        "armario_baixo",
+        "planta"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "CONSULT. INDIF. 03",
       "floor": "terreo",
       "kind": "consultorio",
-      "rect": [
-        24.96,
-        28.35,
-        13.86,
-        17.08
-      ],
-      "area": 10.92,
-      "moveis": [
+      "x0": 24.96,
+      "x1": 28.35,
+      "z0": 13.86,
+      "z1": 17.08,
+      "items": [
         "mesa",
-        "cadeira"
+        "cadeira_braco",
+        "cadeira",
+        "maca",
+        "armario_baixo",
+        "planta"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "CONSULT. UROLOGIA / GINECOLOGIA",
       "floor": "terreo",
       "kind": "consultorio",
-      "rect": [
-        28.47,
-        32.55,
-        13.87,
-        17.08
-      ],
-      "area": 13.1,
-      "moveis": [
+      "x0": 28.47,
+      "x1": 32.55,
+      "z0": 13.87,
+      "z1": 17.08,
+      "items": [
         "mesa",
-        "cadeira"
+        "cadeira_braco",
+        "cadeira",
+        "maca",
+        "armario_baixo",
+        "quadro",
+        "planta"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "TESTE ERGOMÉTRICO",
       "floor": "terreo",
       "kind": "exame",
-      "rect": [
-        17.96,
-        20.94,
-        8.11,
-        12.16
-      ],
-      "area": 12.07,
-      "moveis": [
+      "x0": 17.96,
+      "x1": 20.94,
+      "z0": 8.11,
+      "z1": 12.16,
+      "items": [
         "maca",
-        "armario"
+        "armario_baixo",
+        "cadeira",
+        "bancada_curta"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "VESTIÁRIO",
       "floor": "terreo",
       "kind": "vestiario",
-      "rect": [
-        21.05,
-        22.55,
-        8.11,
-        9.98
+      "x0": 21.05,
+      "x1": 22.55,
+      "z0": 8.11,
+      "z1": 9.98,
+      "items": [
+        "banco_curto",
+        "armario_baixo"
       ],
-      "area": 2.81,
-      "moveis": [
-        "banco",
-        "armario"
-      ],
-      "n": 2
+      "note": null
     },
     {
       "name": "ULTRASSONOGRAFIA",
       "floor": "terreo",
       "kind": "exame",
-      "rect": [
-        22.65,
-        25.04,
-        8.11,
-        12.1
-      ],
-      "area": 9.54,
-      "moveis": [
+      "x0": 22.65,
+      "x1": 25.04,
+      "z0": 8.11,
+      "z1": 12.1,
+      "items": [
         "maca",
-        "armario"
+        "armario_baixo",
+        "cadeira",
+        "bancada_curta"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "SALA DE PROCEDIMENTOS",
       "floor": "terreo",
       "kind": "exame",
-      "rect": [
-        25.17,
-        28.05,
-        8.11,
-        12.1
-      ],
-      "area": 11.49,
-      "moveis": [
+      "x0": 25.17,
+      "x1": 28.05,
+      "z0": 8.11,
+      "z1": 12.1,
+      "items": [
         "maca",
-        "armario"
+        "armario_baixo",
+        "cadeira",
+        "bancada_curta"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "CONSULT. INDIF. 04",
       "floor": "terreo",
       "kind": "consultorio",
-      "rect": [
-        29.75,
-        32.55,
-        7.94,
-        12.1
-      ],
-      "area": 11.65,
-      "moveis": [
+      "x0": 29.75,
+      "x1": 32.55,
+      "z0": 7.94,
+      "z1": 12.1,
+      "items": [
         "mesa",
-        "cadeira"
+        "cadeira_braco",
+        "cadeira",
+        "maca",
+        "armario_baixo",
+        "quadro",
+        "planta"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "SALA DE UTILIDADES",
       "floor": "terreo",
       "kind": "utilidades",
-      "rect": [
-        29.73,
-        32.55,
-        5.76,
-        7.82
+      "x0": 29.73,
+      "x1": 32.55,
+      "z0": 5.76,
+      "z1": 7.82,
+      "items": [
+        "bancada",
+        "armario"
       ],
-      "area": 5.81,
-      "moveis": [
-        "bancada"
-      ],
-      "n": 1
+      "note": null
     },
     {
       "name": "CONSULT. INDIF. 05",
       "floor": "terreo",
       "kind": "consultorio",
-      "rect": [
-        29.75,
-        32.55,
-        3.45,
-        5.62
-      ],
-      "area": 6.08,
-      "moveis": [
+      "x0": 29.75,
+      "x1": 32.55,
+      "z0": 3.45,
+      "z1": 5.62,
+      "items": [
         "mesa",
-        "cadeira"
+        "cadeira_braco",
+        "cadeira",
+        "quadro",
+        "planta"
       ],
-      "n": 2
+      "note": null
+    },
+    {
+      "name": "T.I.",
+      "floor": "terreo",
+      "kind": "ti",
+      "x0": 23.45,
+      "x1": 24.45,
+      "z0": 5.98,
+      "z1": 8.0,
+      "items": [
+        "bancada_curta"
+      ],
+      "note": null
     },
     {
       "name": "I.S. NORTE",
       "floor": "terreo",
       "kind": "wc",
-      "rect": [
-        30.96,
-        32.55,
-        12.21,
-        13.7
-      ],
-      "area": 2.37,
-      "moveis": [
+      "x0": 30.96,
+      "x1": 32.55,
+      "z0": 12.21,
+      "z1": 13.7,
+      "items": [
         "vaso",
-        "lavatorio"
+        "lavatorio",
+        "espelho"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "I.S. CENTRO",
       "floor": "terreo",
       "kind": "wc",
-      "rect": [
-        21.05,
-        22.54,
-        11.19,
-        12.11
-      ],
-      "area": 1.37,
-      "moveis": [
+      "x0": 21.05,
+      "x1": 22.54,
+      "z0": 11.19,
+      "z1": 12.11,
+      "items": [
         "vaso"
       ],
-      "n": 1
+      "note": null
     },
     {
       "name": "I.S.M. FUNC.",
       "floor": "terreo",
       "kind": "wc",
-      "rect": [
-        25.76,
-        26.85,
-        6.01,
-        8.0
+      "x0": 25.76,
+      "x1": 26.85,
+      "z0": 6.01,
+      "z1": 8.0,
+      "items": [
+        "vaso"
       ],
-      "area": 2.17,
-      "moveis": [
-        "vaso",
-        "lavatorio"
-      ],
-      "n": 2
+      "note": null
     },
     {
       "name": "I.S.F. FUNC.",
       "floor": "terreo",
       "kind": "wc",
-      "rect": [
-        26.95,
-        28.05,
-        5.99,
-        8.0
+      "x0": 26.95,
+      "x1": 28.05,
+      "z0": 5.99,
+      "z1": 8.0,
+      "items": [
+        "vaso"
       ],
-      "area": 2.21,
-      "moveis": [
-        "vaso",
-        "lavatorio"
-      ],
-      "n": 2
+      "note": null
     },
     {
       "name": "I.S. P.C.D. PAC.",
       "floor": "terreo",
       "kind": "wc",
-      "rect": [
-        22.88,
-        24.45,
-        1.95,
-        5.9
-      ],
-      "area": 6.2,
-      "moveis": [
+      "x0": 22.88,
+      "x1": 24.45,
+      "z0": 1.95,
+      "z1": 5.9,
+      "items": [
         "vaso",
-        "lavatorio"
+        "lavatorio",
+        "espelho"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "I.S.F. PAC.",
       "floor": "terreo",
       "kind": "wc",
-      "rect": [
-        25.47,
-        26.34,
-        0.82,
-        4.44
-      ],
-      "area": 3.15,
-      "moveis": [
+      "x0": 25.47,
+      "x1": 26.34,
+      "z0": 0.82,
+      "z1": 4.44,
+      "items": [
         "vaso",
-        "lavatorio"
+        "lavatorio",
+        "espelho"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "I.S.M. PAC.",
       "floor": "terreo",
       "kind": "wc",
-      "rect": [
-        27.38,
-        28.35,
-        2.04,
-        4.36
+      "x0": 27.38,
+      "x1": 28.35,
+      "z0": 2.04,
+      "z1": 4.36,
+      "items": [
+        "vaso"
       ],
-      "area": 2.25,
-      "moveis": [
-        "vaso",
-        "lavatorio"
-      ],
-      "n": 2
+      "note": null
     },
     {
       "name": "INFUSÃO",
       "floor": "terreo",
       "kind": "infusao",
-      "rect": [
-        28.46,
-        30.7,
-        0.61,
-        3.28
-      ],
-      "area": 5.98,
-      "moveis": [
+      "x0": 28.46,
+      "x1": 30.7,
+      "z0": 0.61,
+      "z1": 3.28,
+      "items": [
         "poltrona",
-        "mesinha"
+        "poltrona",
+        "mesinha",
+        "armario_baixo",
+        "planta",
+        "quadro"
       ],
-      "n": 2
+      "note": null
+    },
+    {
+      "name": "RECEPÇÃO / ESPERA",
+      "floor": "terreo",
+      "kind": "recepcao",
+      "x0": 14.75,
+      "x1": 17.4,
+      "z0": 5.35,
+      "z1": 7.4,
+      "items": [
+        "balcao",
+        "planta"
+      ],
+      "note": "subconjunto seguro ao norte da porta de entrada; o vão do hall é maior (~32 m²) e não fecha com paredes exclusivas"
+    },
+    {
+      "name": "ESPERA SUL",
+      "floor": "terreo",
+      "kind": "espera",
+      "x0": 14.75,
+      "x1": 17.4,
+      "z0": 0.45,
+      "z1": 3.8,
+      "items": [
+        "sofa",
+        "banco_curto",
+        "cadeira",
+        "cadeira",
+        "mesinha",
+        "planta",
+        "planta",
+        "quadro"
+      ],
+      "note": "subconjunto seguro ao sul da porta de entrada (fachada oeste confirmada em x=14,55)"
+    },
+    {
+      "name": "ESPERA NORTE",
+      "floor": "terreo",
+      "kind": "espera_faixa",
+      "x0": 17.9,
+      "x1": 21.2,
+      "z0": 6.9,
+      "z1": 7.95,
+      "items": [
+        "banco",
+        "planta"
+      ],
+      "note": "faixa junto à parede sul do bloco de exames; o rótulo cai num corredor aberto, por isso não se usa o retângulo cheio"
     },
     {
       "name": "CONSULT. PEDIATRIA 01",
       "floor": "pav2",
       "kind": "consultorio",
-      "rect": [
-        14.55,
-        18.2,
-        6.06,
-        9.8
-      ],
-      "area": 13.65,
-      "moveis": [
+      "x0": 14.55,
+      "x1": 18.2,
+      "z0": 6.06,
+      "z1": 9.8,
+      "items": [
         "mesa",
-        "cadeira"
+        "cadeira_braco",
+        "cadeira",
+        "maca",
+        "armario_baixo",
+        "planta"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "CONSULT. PEDIATRIA 02",
       "floor": "pav2",
       "kind": "consultorio",
-      "rect": [
-        18.31,
-        21.7,
-        6.06,
-        9.8
-      ],
-      "area": 12.68,
-      "moveis": [
+      "x0": 18.31,
+      "x1": 21.7,
+      "z0": 6.06,
+      "z1": 9.8,
+      "items": [
         "mesa",
-        "cadeira"
+        "cadeira_braco",
+        "cadeira",
+        "maca",
+        "armario_baixo",
+        "planta"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "CONSULT. INDIF. 06",
       "floor": "pav2",
       "kind": "consultorio",
-      "rect": [
-        21.8,
-        25.21,
-        6.1,
-        9.8
-      ],
-      "area": 12.62,
-      "moveis": [
+      "x0": 21.8,
+      "x1": 25.21,
+      "z0": 6.1,
+      "z1": 9.8,
+      "items": [
         "mesa",
-        "cadeira"
+        "cadeira_braco",
+        "cadeira",
+        "maca",
+        "armario_baixo",
+        "planta"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "CONSULT. PEDIATRIA 03",
       "floor": "pav2",
       "kind": "consultorio",
-      "rect": [
-        14.55,
-        17.8,
-        0.2,
-        4.04
-      ],
-      "area": 12.48,
-      "moveis": [
+      "x0": 14.55,
+      "x1": 17.8,
+      "z0": 0.2,
+      "z1": 4.04,
+      "items": [
         "mesa",
-        "cadeira"
+        "cadeira_braco",
+        "cadeira",
+        "maca",
+        "armario_baixo",
+        "quadro",
+        "planta"
       ],
-      "n": 2
+      "note": null
     },
     {
       "name": "I.S. FEM / FRALDÁRIO",
       "floor": "pav2",
       "kind": "wc_fraldario",
-      "rect": [
-        14.55,
-        16.55,
-        4.16,
-        5.95
-      ],
-      "area": 3.58,
-      "moveis": [
+      "x0": 14.55,
+      "x1": 16.55,
+      "z0": 4.16,
+      "z1": 5.95,
+      "items": [
         "vaso",
         "lavatorio",
-        "trocador"
+        "espelho"
       ],
-      "n": 3
+      "note": null
     },
     {
-      "name": "I.S. MASC.",
+      "name": "ESPERA",
       "floor": "pav2",
-      "kind": "wc",
-      "rect": [
-        16.55,
-        17.86,
-        4.16,
-        5.95
+      "kind": "espera",
+      "x0": 21.1,
+      "x1": 24.7,
+      "z0": 3.25,
+      "z1": 5.6,
+      "items": [
+        "sofa",
+        "banco_curto",
+        "cadeira",
+        "cadeira",
+        "mesinha",
+        "planta",
+        "planta",
+        "quadro"
       ],
-      "area": 2.34,
-      "moveis": [
-        "vaso",
-        "lavatorio"
+      "note": "subconjunto seguro sob os consultórios, a oeste da porta do terraço; área oficial 27,08 m² não fecha em retângulo exclusivo"
+    },
+    {
+      "name": "ESPAÇO KIDS",
+      "floor": "pav2",
+      "kind": "kids",
+      "x0": 22.75,
+      "x1": 24.75,
+      "z0": 0.75,
+      "z1": 2.45,
+      "items": [
+        "mesa_kids",
+        "cadeira_kids",
+        "cadeira_kids",
+        "planta"
       ],
-      "n": 2
+      "note": "retângulo de 3,4 m² junto ao rótulo, sem parede no interior (sem divisão fechada com a espera)"
     }
   ],
   "failed": [
     {
-      "name": "T.I.",
-      "floor": "terreo",
-      "kind": "ti",
-      "reason": "rack fora do retângulo ou sem folga de parede",
-      "rect": [
-        23.45,
-        24.45,
-        5.98,
-        8.0
-      ]
+      "name": "I.S. MASC.",
+      "floor": "pav2",
+      "reason": "não coube o vaso com folga e faixa da porta",
+      "n": 0
     }
   ],
   "skipped": [
@@ -451,31 +506,6 @@
       "reason": "depósito de resíduos (1,8 m²), não é ambiente de uso com móvel"
     },
     {
-      "name": "GR.A/E RESÍD.",
-      "floor": "terreo",
-      "reason": "depósito de resíduos (1,83 m²), não é ambiente de uso com móvel"
-    },
-    {
-      "name": "DML",
-      "floor": "terreo",
-      "reason": "retângulo obtido ficou estreito demais (~0,5 m) para confirmar o vão"
-    },
-    {
-      "name": "RECEPÇÃO / ESPERA",
-      "floor": "terreo",
-      "reason": "vão aberto com a espera sul; o retângulo exclusivo não fecha (área da planta 32,66 m²)"
-    },
-    {
-      "name": "ESPERA SUL",
-      "floor": "terreo",
-      "reason": "mesmo vão aberto da recepção; sem parede que separe os dois rótulos"
-    },
-    {
-      "name": "ESPERA NORTE",
-      "floor": "terreo",
-      "reason": "retângulo vazava para o hall da recepção; área não fecha com os 11 m² da planta"
-    },
-    {
       "name": "ELEVADOR",
       "floor": "terreo",
       "reason": "núcleo de circulação, sem móvel"
@@ -484,16 +514,6 @@
       "name": "ESCADA",
       "floor": "terreo",
       "reason": "núcleo de circulação, sem móvel"
-    },
-    {
-      "name": "ESPERA",
-      "floor": "pav2",
-      "reason": "vão aberto com o espaço kids; área (27,08 m²) não fecha num retângulo exclusivo"
-    },
-    {
-      "name": "ESPAÇO KIDS",
-      "floor": "pav2",
-      "reason": "não há parede fechada até a espera; área da planta 3,42 m² não confirma um retângulo próprio"
     },
     {
       "name": "TERRAÇO DESCOBERTO",
@@ -521,611 +541,1339 @@
       "room": "CONSULT. INDIF. 01",
       "floor": "terreo",
       "kind": "mesa",
+      "kit": "kit_mesa",
       "x": 19.65,
-      "z": 16.605,
-      "sx": 1.4,
-      "sz": 0.65,
+      "z": 15.92,
+      "sx": 1.44,
+      "sz": 0.76,
       "y0": 0.0,
-      "sy": 0.75,
-      "color": "#6b5344",
+      "sy": 0.76,
+      "dir": 180,
+      "collide": true,
       "xz": [
-        18.95,
-        16.28,
-        20.35,
-        16.93
+        18.93,
+        15.54,
+        20.37,
+        16.3
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 01",
+      "floor": "terreo",
+      "kind": "cadeira_braco",
+      "kit": "kit_cadeira_braco",
+      "x": 19.65,
+      "z": 16.66,
+      "sx": 0.54,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        19.38,
+        16.4,
+        19.92,
+        16.92
       ]
     },
     {
       "room": "CONSULT. INDIF. 01",
       "floor": "terreo",
       "kind": "cadeira",
+      "kit": "kit_cadeira",
       "x": 19.65,
-      "z": 15.47,
-      "sx": 0.48,
-      "sz": 0.48,
+      "z": 15.02,
+      "sx": 0.5,
+      "sz": 0.52,
       "y0": 0.0,
-      "sy": 0.46,
-      "color": "#3a434c",
+      "sy": 0.88,
+      "dir": 0,
+      "collide": true,
       "xz": [
-        19.41,
-        15.23,
-        19.89,
-        15.71
+        19.4,
+        14.76,
+        19.9,
+        15.28
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 01",
+      "floor": "terreo",
+      "kind": "maca",
+      "kit": "kit_maca",
+      "x": 20.85,
+      "z": 15.82,
+      "sx": 0.68,
+      "sz": 1.9,
+      "y0": 0.0,
+      "sy": 0.86,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        20.51,
+        14.87,
+        21.19,
+        16.77
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 01",
+      "floor": "terreo",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 18.95,
+      "z": 16.73,
+      "sx": 0.82,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        18.54,
+        16.52,
+        19.36,
+        16.94
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 01",
+      "floor": "terreo",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 18.28,
+      "z": 15.47,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        18.07,
+        15.26,
+        18.49,
+        15.68
       ]
     },
     {
       "room": "CONSULT. INDIF. 02",
       "floor": "terreo",
       "kind": "mesa",
+      "kit": "kit_mesa",
       "x": 23.155,
-      "z": 16.605,
-      "sx": 1.4,
-      "sz": 0.65,
+      "z": 15.92,
+      "sx": 1.44,
+      "sz": 0.76,
       "y0": 0.0,
-      "sy": 0.75,
-      "color": "#6b5344",
+      "sy": 0.76,
+      "dir": 180,
+      "collide": true,
       "xz": [
-        22.455,
-        16.28,
-        23.855,
-        16.93
+        22.435,
+        15.54,
+        23.875,
+        16.3
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 02",
+      "floor": "terreo",
+      "kind": "cadeira_braco",
+      "kit": "kit_cadeira_braco",
+      "x": 23.155,
+      "z": 16.66,
+      "sx": 0.54,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        22.885,
+        16.4,
+        23.425,
+        16.92
       ]
     },
     {
       "room": "CONSULT. INDIF. 02",
       "floor": "terreo",
       "kind": "cadeira",
+      "kit": "kit_cadeira",
       "x": 23.155,
-      "z": 15.47,
-      "sx": 0.48,
-      "sz": 0.48,
+      "z": 15.02,
+      "sx": 0.5,
+      "sz": 0.52,
       "y0": 0.0,
-      "sy": 0.46,
-      "color": "#3a434c",
+      "sy": 0.88,
+      "dir": 0,
+      "collide": true,
       "xz": [
-        22.915,
-        15.23,
-        23.395,
-        15.71
+        22.905,
+        14.76,
+        23.405,
+        15.28
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 02",
+      "floor": "terreo",
+      "kind": "maca",
+      "kit": "kit_maca",
+      "x": 24.35,
+      "z": 15.82,
+      "sx": 0.68,
+      "sz": 1.9,
+      "y0": 0.0,
+      "sy": 0.86,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        24.01,
+        14.87,
+        24.69,
+        16.77
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 02",
+      "floor": "terreo",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 22.455,
+      "z": 16.73,
+      "sx": 0.82,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        22.045,
+        16.52,
+        22.865,
+        16.94
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 02",
+      "floor": "terreo",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 21.79,
+      "z": 15.47,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        21.58,
+        15.26,
+        22.0,
+        15.68
       ]
     },
     {
       "room": "CONSULT. INDIF. 03",
       "floor": "terreo",
       "kind": "mesa",
-      "x": 25.81,
-      "z": 15.47,
-      "sx": 1.4,
-      "sz": 0.65,
+      "kit": "kit_mesa",
+      "x": 26.655,
+      "z": 15.92,
+      "sx": 1.44,
+      "sz": 0.76,
       "y0": 0.0,
-      "sy": 0.75,
-      "color": "#6b5344",
+      "sy": 0.76,
+      "dir": 180,
+      "collide": true,
       "xz": [
-        25.11,
-        15.145,
-        26.51,
-        15.795
+        25.935,
+        15.54,
+        27.375,
+        16.3
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 03",
+      "floor": "terreo",
+      "kind": "cadeira_braco",
+      "kit": "kit_cadeira_braco",
+      "x": 26.655,
+      "z": 16.66,
+      "sx": 0.54,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        26.385,
+        16.4,
+        26.925,
+        16.92
       ]
     },
     {
       "room": "CONSULT. INDIF. 03",
       "floor": "terreo",
       "kind": "cadeira",
-      "x": 27.155,
-      "z": 15.47,
-      "sx": 0.48,
-      "sz": 0.48,
+      "kit": "kit_cadeira",
+      "x": 26.655,
+      "z": 15.02,
+      "sx": 0.5,
+      "sz": 0.52,
       "y0": 0.0,
-      "sy": 0.46,
-      "color": "#3a434c",
+      "sy": 0.88,
+      "dir": 0,
+      "collide": true,
       "xz": [
-        26.915,
-        15.23,
-        27.395,
-        15.71
+        26.405,
+        14.76,
+        26.905,
+        15.28
       ]
     },
     {
-      "room": "CONSULT. UROLOGIA / GINECOLOGIA",
-      "floor": "terreo",
-      "kind": "mesa",
-      "x": 31.7,
-      "z": 15.475,
-      "sx": 1.4,
-      "sz": 0.65,
-      "y0": 0.0,
-      "sy": 0.75,
-      "color": "#6b5344",
-      "xz": [
-        31.0,
-        15.15,
-        32.4,
-        15.8
-      ]
-    },
-    {
-      "room": "CONSULT. UROLOGIA / GINECOLOGIA",
-      "floor": "terreo",
-      "kind": "cadeira",
-      "x": 30.51,
-      "z": 15.475,
-      "sx": 0.48,
-      "sz": 0.48,
-      "y0": 0.0,
-      "sy": 0.46,
-      "color": "#3a434c",
-      "xz": [
-        30.27,
-        15.235,
-        30.75,
-        15.715
-      ]
-    },
-    {
-      "room": "TESTE ERGOMÉTRICO",
+      "room": "CONSULT. INDIF. 03",
       "floor": "terreo",
       "kind": "maca",
-      "x": 19.45,
-      "z": 8.64,
-      "sx": 1.8,
-      "sz": 0.7,
+      "kit": "kit_maca",
+      "x": 27.85,
+      "z": 15.82,
+      "sx": 0.68,
+      "sz": 1.9,
       "y0": 0.0,
-      "sy": 0.55,
-      "color": "#cfc6b8",
+      "sy": 0.86,
+      "dir": 270,
+      "collide": true,
       "xz": [
-        18.55,
-        8.29,
-        20.35,
-        8.99
-      ]
-    },
-    {
-      "room": "TESTE ERGOMÉTRICO",
-      "floor": "terreo",
-      "kind": "armario",
-      "x": 19.45,
-      "z": 11.81,
-      "sx": 0.7,
-      "sz": 0.4,
-      "y0": 0.0,
-      "sy": 1.1,
-      "color": "#5c6168",
-      "xz": [
-        19.1,
-        11.61,
-        19.8,
-        12.01
-      ]
-    },
-    {
-      "room": "VESTIÁRIO",
-      "floor": "terreo",
-      "kind": "banco",
-      "x": 21.8,
-      "z": 9.64,
-      "sx": 1.1,
-      "sz": 0.38,
-      "y0": 0.0,
-      "sy": 0.45,
-      "color": "#6b5344",
-      "xz": [
-        21.25,
-        9.45,
-        22.35,
-        9.83
-      ]
-    },
-    {
-      "room": "VESTIÁRIO",
-      "floor": "terreo",
-      "kind": "armario",
-      "x": 21.8,
-      "z": 8.46,
-      "sx": 0.45,
-      "sz": 0.4,
-      "y0": 0.0,
-      "sy": 1.6,
-      "color": "#4a5560",
-      "xz": [
-        21.575,
-        8.26,
-        22.025,
-        8.66
-      ]
-    },
-    {
-      "room": "ULTRASSONOGRAFIA",
-      "floor": "terreo",
-      "kind": "maca",
-      "x": 23.845,
-      "z": 8.64,
-      "sx": 1.8,
-      "sz": 0.7,
-      "y0": 0.0,
-      "sy": 0.55,
-      "color": "#cfc6b8",
-      "xz": [
-        22.945,
-        8.29,
-        24.745,
-        8.99
-      ]
-    },
-    {
-      "room": "ULTRASSONOGRAFIA",
-      "floor": "terreo",
-      "kind": "armario",
-      "x": 23.845,
-      "z": 11.75,
-      "sx": 0.7,
-      "sz": 0.4,
-      "y0": 0.0,
-      "sy": 1.1,
-      "color": "#5c6168",
-      "xz": [
-        23.495,
-        11.55,
-        24.195,
-        11.95
-      ]
-    },
-    {
-      "room": "SALA DE PROCEDIMENTOS",
-      "floor": "terreo",
-      "kind": "maca",
-      "x": 26.61,
-      "z": 8.64,
-      "sx": 1.8,
-      "sz": 0.7,
-      "y0": 0.0,
-      "sy": 0.55,
-      "color": "#cfc6b8",
-      "xz": [
-        25.71,
-        8.29,
         27.51,
-        8.99
+        14.87,
+        28.19,
+        16.77
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 03",
+      "floor": "terreo",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 25.955,
+      "z": 16.73,
+      "sx": 0.82,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        25.545,
+        16.52,
+        26.365,
+        16.94
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 03",
+      "floor": "terreo",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 25.29,
+      "z": 15.47,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        25.08,
+        15.26,
+        25.5,
+        15.68
+      ]
+    },
+    {
+      "room": "CONSULT. UROLOGIA / GINECOLOGIA",
+      "floor": "terreo",
+      "kind": "mesa",
+      "kit": "kit_mesa",
+      "x": 31.39,
+      "z": 15.475,
+      "sx": 0.76,
+      "sz": 1.44,
+      "y0": 0.0,
+      "sy": 0.76,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        31.01,
+        14.755,
+        31.77,
+        16.195
+      ]
+    },
+    {
+      "room": "CONSULT. UROLOGIA / GINECOLOGIA",
+      "floor": "terreo",
+      "kind": "cadeira_braco",
+      "kit": "kit_cadeira_braco",
+      "x": 32.13,
+      "z": 15.475,
+      "sx": 0.52,
+      "sz": 0.54,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        31.87,
+        15.205,
+        32.39,
+        15.745
+      ]
+    },
+    {
+      "room": "CONSULT. UROLOGIA / GINECOLOGIA",
+      "floor": "terreo",
+      "kind": "cadeira",
+      "kit": "kit_cadeira",
+      "x": 30.49,
+      "z": 15.475,
+      "sx": 0.52,
+      "sz": 0.5,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        30.23,
+        15.225,
+        30.75,
+        15.725
+      ]
+    },
+    {
+      "room": "CONSULT. UROLOGIA / GINECOLOGIA",
+      "floor": "terreo",
+      "kind": "maca",
+      "kit": "kit_maca",
+      "x": 30.51,
+      "z": 16.58,
+      "sx": 1.9,
+      "sz": 0.68,
+      "y0": 0.0,
+      "sy": 0.86,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        29.56,
+        16.24,
+        31.46,
+        16.92
+      ]
+    },
+    {
+      "room": "CONSULT. UROLOGIA / GINECOLOGIA",
+      "floor": "terreo",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 31.91,
+      "z": 16.73,
+      "sx": 0.82,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        31.5,
+        16.52,
+        32.32,
+        16.94
+      ]
+    },
+    {
+      "room": "CONSULT. UROLOGIA / GINECOLOGIA",
+      "floor": "terreo",
+      "kind": "quadro",
+      "kit": "kit_quadro1",
+      "x": 32.51,
+      "z": 15.475,
+      "sx": 0.04,
+      "sz": 0.68,
+      "y0": 0.0,
+      "sy": 1.74,
+      "dir": 270,
+      "collide": false,
+      "xz": [
+        32.49,
+        15.135,
+        32.53,
+        15.815
+      ]
+    },
+    {
+      "room": "CONSULT. UROLOGIA / GINECOLOGIA",
+      "floor": "terreo",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 29.11,
+      "z": 16.75,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        28.9,
+        16.54,
+        29.32,
+        16.96
+      ]
+    },
+    {
+      "room": "TESTE ERGOMÉTRICO",
+      "floor": "terreo",
+      "kind": "maca",
+      "kit": "kit_maca",
+      "x": 19.45,
+      "z": 8.61,
+      "sx": 1.9,
+      "sz": 0.68,
+      "y0": 0.0,
+      "sy": 0.86,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        18.5,
+        8.27,
+        20.4,
+        8.95
+      ]
+    },
+    {
+      "room": "TESTE ERGOMÉTRICO",
+      "floor": "terreo",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 19.1,
+      "z": 11.81,
+      "sx": 0.82,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        18.69,
+        11.6,
+        19.51,
+        12.02
+      ]
+    },
+    {
+      "room": "TESTE ERGOMÉTRICO",
+      "floor": "terreo",
+      "kind": "cadeira",
+      "kit": "kit_cadeira",
+      "x": 18.4,
+      "z": 11.78,
+      "sx": 0.5,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        18.15,
+        11.52,
+        18.65,
+        12.04
+      ]
+    },
+    {
+      "room": "TESTE ERGOMÉTRICO",
+      "floor": "terreo",
+      "kind": "bancada_curta",
+      "kit": "kit_bancada_curta",
+      "x": 20.53,
+      "z": 10.135,
+      "sx": 0.54,
+      "sz": 0.86,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        20.26,
+        9.705,
+        20.8,
+        10.565
+      ]
+    },
+    {
+      "room": "VESTIÁRIO",
+      "floor": "terreo",
+      "kind": "banco_curto",
+      "kit": "kit_banco_curto",
+      "x": 21.8,
+      "z": 9.62,
+      "sx": 1.12,
+      "sz": 0.48,
+      "y0": 0.0,
+      "sy": 0.82,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        21.24,
+        9.38,
+        22.36,
+        9.86
+      ]
+    },
+    {
+      "room": "VESTIÁRIO",
+      "floor": "terreo",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 21.8,
+      "z": 8.44,
+      "sx": 0.82,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        21.39,
+        8.23,
+        22.21,
+        8.65
+      ]
+    },
+    {
+      "room": "ULTRASSONOGRAFIA",
+      "floor": "terreo",
+      "kind": "maca",
+      "kit": "kit_maca",
+      "x": 23.845,
+      "z": 8.61,
+      "sx": 1.9,
+      "sz": 0.68,
+      "y0": 0.0,
+      "sy": 0.86,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        22.895,
+        8.27,
+        24.795,
+        8.95
+      ]
+    },
+    {
+      "room": "ULTRASSONOGRAFIA",
+      "floor": "terreo",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 24.69,
+      "z": 10.105,
+      "sx": 0.42,
+      "sz": 0.82,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        24.48,
+        9.695,
+        24.9,
+        10.515
+      ]
+    },
+    {
+      "room": "ULTRASSONOGRAFIA",
+      "floor": "terreo",
+      "kind": "cadeira",
+      "kit": "kit_cadeira",
+      "x": 23.145,
+      "z": 11.72,
+      "sx": 0.5,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        22.895,
+        11.46,
+        23.395,
+        11.98
+      ]
+    },
+    {
+      "room": "ULTRASSONOGRAFIA",
+      "floor": "terreo",
+      "kind": "bancada_curta",
+      "kit": "kit_bancada_curta",
+      "x": 23.06,
+      "z": 10.105,
+      "sx": 0.54,
+      "sz": 0.86,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        22.79,
+        9.675,
+        23.33,
+        10.535
       ]
     },
     {
       "room": "SALA DE PROCEDIMENTOS",
       "floor": "terreo",
-      "kind": "armario",
+      "kind": "maca",
+      "kit": "kit_maca",
       "x": 26.61,
-      "z": 11.75,
-      "sx": 0.7,
-      "sz": 0.4,
+      "z": 8.61,
+      "sx": 1.9,
+      "sz": 0.68,
       "y0": 0.0,
-      "sy": 1.1,
-      "color": "#5c6168",
+      "sy": 0.86,
+      "dir": 0,
+      "collide": true,
       "xz": [
-        26.26,
-        11.55,
-        26.96,
-        11.95
+        25.66,
+        8.27,
+        27.56,
+        8.95
+      ]
+    },
+    {
+      "room": "SALA DE PROCEDIMENTOS",
+      "floor": "terreo",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 25.91,
+      "z": 11.75,
+      "sx": 0.82,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        25.5,
+        11.54,
+        26.32,
+        11.96
+      ]
+    },
+    {
+      "room": "SALA DE PROCEDIMENTOS",
+      "floor": "terreo",
+      "kind": "cadeira",
+      "kit": "kit_cadeira",
+      "x": 27.67,
+      "z": 10.105,
+      "sx": 0.52,
+      "sz": 0.5,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        27.41,
+        9.855,
+        27.93,
+        10.355
+      ]
+    },
+    {
+      "room": "SALA DE PROCEDIMENTOS",
+      "floor": "terreo",
+      "kind": "bancada_curta",
+      "kit": "kit_bancada_curta",
+      "x": 27.64,
+      "z": 9.405,
+      "sx": 0.54,
+      "sz": 0.86,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        27.37,
+        8.975,
+        27.91,
+        9.835
       ]
     },
     {
       "room": "CONSULT. INDIF. 04",
       "floor": "terreo",
       "kind": "mesa",
-      "x": 31.7,
+      "kit": "kit_mesa",
+      "x": 31.39,
       "z": 10.02,
-      "sx": 1.4,
-      "sz": 0.65,
+      "sx": 0.76,
+      "sz": 1.44,
       "y0": 0.0,
-      "sy": 0.75,
-      "color": "#6b5344",
+      "sy": 0.76,
+      "dir": 270,
+      "collide": true,
       "xz": [
-        31.0,
-        9.695,
-        32.4,
-        10.345
+        31.01,
+        9.3,
+        31.77,
+        10.74
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 04",
+      "floor": "terreo",
+      "kind": "cadeira_braco",
+      "kit": "kit_cadeira_braco",
+      "x": 32.13,
+      "z": 10.02,
+      "sx": 0.52,
+      "sz": 0.54,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        31.87,
+        9.75,
+        32.39,
+        10.29
       ]
     },
     {
       "room": "CONSULT. INDIF. 04",
       "floor": "terreo",
       "kind": "cadeira",
-      "x": 30.65,
+      "kit": "kit_cadeira",
+      "x": 30.49,
       "z": 10.02,
-      "sx": 0.48,
-      "sz": 0.48,
+      "sx": 0.52,
+      "sz": 0.5,
       "y0": 0.0,
-      "sy": 0.46,
-      "color": "#3a434c",
+      "sy": 0.88,
+      "dir": 90,
+      "collide": true,
       "xz": [
-        30.41,
-        9.78,
-        30.89,
-        10.26
+        30.23,
+        9.77,
+        30.75,
+        10.27
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 04",
+      "floor": "terreo",
+      "kind": "maca",
+      "kit": "kit_maca",
+      "x": 31.15,
+      "z": 11.6,
+      "sx": 1.9,
+      "sz": 0.68,
+      "y0": 0.0,
+      "sy": 0.86,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        30.2,
+        11.26,
+        32.1,
+        11.94
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 04",
+      "floor": "terreo",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 31.5,
+      "z": 8.29,
+      "sx": 0.82,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        31.09,
+        8.08,
+        31.91,
+        8.5
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 04",
+      "floor": "terreo",
+      "kind": "quadro",
+      "kit": "kit_quadro2",
+      "x": 32.51,
+      "z": 10.02,
+      "sx": 0.04,
+      "sz": 0.68,
+      "y0": 0.0,
+      "sy": 1.74,
+      "dir": 270,
+      "collide": false,
+      "xz": [
+        32.49,
+        9.68,
+        32.53,
+        10.36
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 04",
+      "floor": "terreo",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 32.2,
+      "z": 8.27,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        31.99,
+        8.06,
+        32.41,
+        8.48
       ]
     },
     {
       "room": "SALA DE UTILIDADES",
       "floor": "terreo",
       "kind": "bancada",
-      "x": 31.8,
+      "kit": "kit_bancada",
+      "x": 32.14,
       "z": 6.79,
-      "sx": 1.2,
-      "sz": 0.5,
+      "sx": 0.54,
+      "sz": 1.26,
       "y0": 0.0,
-      "sy": 0.9,
-      "color": "#5c6168",
+      "sy": 0.88,
+      "dir": 270,
+      "collide": true,
       "xz": [
-        31.2,
-        6.54,
-        32.4,
-        7.04
+        31.87,
+        6.16,
+        32.41,
+        7.42
+      ]
+    },
+    {
+      "room": "SALA DE UTILIDADES",
+      "floor": "terreo",
+      "kind": "armario",
+      "kit": "kit_armario",
+      "x": 31.14,
+      "z": 7.46,
+      "sx": 0.92,
+      "sz": 0.44,
+      "y0": 0.0,
+      "sy": 1.78,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        30.68,
+        7.24,
+        31.6,
+        7.68
       ]
     },
     {
       "room": "CONSULT. INDIF. 05",
       "floor": "terreo",
       "kind": "mesa",
-      "x": 31.7,
+      "kit": "kit_mesa",
+      "x": 31.39,
       "z": 4.535,
-      "sx": 1.4,
-      "sz": 0.65,
+      "sx": 0.76,
+      "sz": 1.44,
       "y0": 0.0,
-      "sy": 0.75,
-      "color": "#6b5344",
+      "sy": 0.76,
+      "dir": 270,
+      "collide": true,
       "xz": [
-        31.0,
-        4.21,
-        32.4,
-        4.86
+        31.01,
+        3.815,
+        31.77,
+        5.255
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 05",
+      "floor": "terreo",
+      "kind": "cadeira_braco",
+      "kit": "kit_cadeira_braco",
+      "x": 32.13,
+      "z": 4.535,
+      "sx": 0.52,
+      "sz": 0.54,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        31.87,
+        4.265,
+        32.39,
+        4.805
       ]
     },
     {
       "room": "CONSULT. INDIF. 05",
       "floor": "terreo",
       "kind": "cadeira",
-      "x": 30.65,
-      "z": 4.535,
-      "sx": 0.48,
-      "sz": 0.48,
+      "kit": "kit_cadeira",
+      "x": 30.49,
+      "z": 4.935,
+      "sx": 0.52,
+      "sz": 0.5,
       "y0": 0.0,
-      "sy": 0.46,
-      "color": "#3a434c",
+      "sy": 0.88,
+      "dir": 90,
+      "collide": true,
       "xz": [
-        30.41,
-        4.295,
-        30.89,
-        4.775
+        30.23,
+        4.685,
+        30.75,
+        5.185
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 05",
+      "floor": "terreo",
+      "kind": "quadro",
+      "kit": "kit_quadro3",
+      "x": 31.15,
+      "z": 3.49,
+      "sx": 0.68,
+      "sz": 0.04,
+      "y0": 0.0,
+      "sy": 1.74,
+      "dir": 0,
+      "collide": false,
+      "xz": [
+        30.81,
+        3.47,
+        31.49,
+        3.51
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 05",
+      "floor": "terreo",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 32.2,
+      "z": 5.29,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        31.99,
+        5.08,
+        32.41,
+        5.5
+      ]
+    },
+    {
+      "room": "T.I.",
+      "floor": "terreo",
+      "kind": "bancada_curta",
+      "kit": "kit_bancada_curta",
+      "x": 23.8,
+      "z": 7.34,
+      "sx": 0.54,
+      "sz": 0.86,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        23.53,
+        6.91,
+        24.07,
+        7.77
       ]
     },
     {
       "room": "I.S. NORTE",
       "floor": "terreo",
       "kind": "vaso",
+      "kit": "kit_vaso",
       "x": 31.755,
-      "z": 13.27,
+      "z": 13.26,
       "sx": 0.38,
-      "sz": 0.62,
+      "sz": 0.68,
       "y0": 0.0,
-      "sy": 0.42,
-      "color": "#e8e6e1",
+      "sy": 0.8,
+      "dir": 180,
+      "collide": true,
       "xz": [
         31.565,
-        12.96,
+        12.92,
         31.945,
-        13.58
+        13.6
       ]
     },
     {
       "room": "I.S. NORTE",
       "floor": "terreo",
       "kind": "lavatorio",
+      "kit": "kit_lavatorio",
       "x": 31.755,
-      "z": 12.5,
-      "sx": 0.48,
-      "sz": 0.38,
-      "y0": 0.75,
-      "sy": 0.18,
-      "color": "#e8e6e1",
+      "z": 12.55,
+      "sx": 0.84,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 0,
+      "collide": true,
       "xz": [
-        31.515,
-        12.31,
-        31.995,
-        12.69
+        31.335,
+        12.29,
+        32.175,
+        12.81
+      ]
+    },
+    {
+      "room": "I.S. NORTE",
+      "floor": "terreo",
+      "kind": "espelho",
+      "kit": "kit_espelho",
+      "x": 31.755,
+      "z": 12.25,
+      "sx": 0.6,
+      "sz": 0.04,
+      "y0": 0.0,
+      "sy": 1.86,
+      "dir": 0,
+      "collide": false,
+      "xz": [
+        31.455,
+        12.23,
+        32.055,
+        12.27
       ]
     },
     {
       "room": "I.S. CENTRO",
       "floor": "terreo",
       "kind": "vaso",
+      "kit": "kit_vaso",
       "x": 21.795,
-      "z": 11.68,
+      "z": 11.67,
       "sx": 0.38,
-      "sz": 0.62,
+      "sz": 0.68,
       "y0": 0.0,
-      "sy": 0.42,
-      "color": "#e8e6e1",
+      "sy": 0.8,
+      "dir": 180,
+      "collide": true,
       "xz": [
         21.605,
-        11.37,
+        11.33,
         21.985,
-        11.99
+        12.01
       ]
     },
     {
       "room": "I.S.M. FUNC.",
       "floor": "terreo",
       "kind": "vaso",
-      "x": 26.54,
-      "z": 7.005,
-      "sx": 0.38,
-      "sz": 0.62,
+      "kit": "kit_vaso",
+      "x": 26.41,
+      "z": 7.355,
+      "sx": 0.68,
+      "sz": 0.38,
       "y0": 0.0,
-      "sy": 0.42,
-      "color": "#e8e6e1",
+      "sy": 0.8,
+      "dir": 270,
+      "collide": true,
       "xz": [
-        26.35,
-        6.695,
-        26.73,
-        7.315
+        26.07,
+        7.165,
+        26.75,
+        7.545
       ]
     },
     {
-      "room": "I.S.M. FUNC.",
+      "room": "I.S.F. FUNC.",
       "floor": "terreo",
-      "kind": "lavatorio",
-      "x": 26.305,
-      "z": 7.71,
-      "sx": 0.48,
-      "sz": 0.38,
-      "y0": 0.75,
-      "sy": 0.18,
-      "color": "#e8e6e1",
+      "kind": "vaso",
+      "kit": "kit_vaso",
+      "x": 27.5,
+      "z": 7.56,
+      "sx": 0.38,
+      "sz": 0.68,
+      "y0": 0.0,
+      "sy": 0.8,
+      "dir": 180,
+      "collide": true,
       "xz": [
-        26.065,
-        7.52,
-        26.545,
+        27.31,
+        7.22,
+        27.69,
         7.9
       ]
     },
     {
-      "room": "I.S.F. FUNC.",
-      "floor": "terreo",
-      "kind": "vaso",
-      "x": 27.5,
-      "z": 7.57,
-      "sx": 0.38,
-      "sz": 0.62,
-      "y0": 0.0,
-      "sy": 0.42,
-      "color": "#e8e6e1",
-      "xz": [
-        27.31,
-        7.26,
-        27.69,
-        7.88
-      ]
-    },
-    {
-      "room": "I.S.F. FUNC.",
-      "floor": "terreo",
-      "kind": "lavatorio",
-      "x": 27.5,
-      "z": 6.28,
-      "sx": 0.48,
-      "sz": 0.38,
-      "y0": 0.75,
-      "sy": 0.18,
-      "color": "#e8e6e1",
-      "xz": [
-        27.26,
-        6.09,
-        27.74,
-        6.47
-      ]
-    },
-    {
       "room": "I.S. P.C.D. PAC.",
       "floor": "terreo",
       "kind": "vaso",
-      "x": 23.19,
+      "kit": "kit_vaso",
+      "x": 23.32,
       "z": 3.925,
-      "sx": 0.38,
-      "sz": 0.62,
-      "y0": 0.0,
-      "sy": 0.42,
-      "color": "#e8e6e1",
-      "xz": [
-        23.0,
-        3.615,
-        23.38,
-        4.235
-      ]
-    },
-    {
-      "room": "I.S. P.C.D. PAC.",
-      "floor": "terreo",
-      "kind": "lavatorio",
-      "x": 23.22,
-      "z": 4.725,
-      "sx": 0.48,
+      "sx": 0.68,
       "sz": 0.38,
-      "y0": 0.75,
-      "sy": 0.18,
-      "color": "#e8e6e1",
+      "y0": 0.0,
+      "sy": 0.8,
+      "dir": 90,
+      "collide": true,
       "xz": [
         22.98,
-        4.535,
-        23.46,
-        4.915
+        3.735,
+        23.66,
+        4.115
+      ]
+    },
+    {
+      "room": "I.S. P.C.D. PAC.",
+      "floor": "terreo",
+      "kind": "lavatorio",
+      "kit": "kit_lavatorio",
+      "x": 23.22,
+      "z": 4.625,
+      "sx": 0.52,
+      "sz": 0.84,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        22.96,
+        4.205,
+        23.48,
+        5.045
+      ]
+    },
+    {
+      "room": "I.S. P.C.D. PAC.",
+      "floor": "terreo",
+      "kind": "espelho",
+      "kit": "kit_espelho",
+      "x": 22.92,
+      "z": 4.625,
+      "sx": 0.04,
+      "sz": 0.6,
+      "y0": 0.0,
+      "sy": 1.86,
+      "dir": 90,
+      "collide": false,
+      "xz": [
+        22.9,
+        4.325,
+        22.94,
+        4.925
       ]
     },
     {
       "room": "I.S.F. PAC.",
       "floor": "terreo",
       "kind": "vaso",
-      "x": 25.78,
-      "z": 2.63,
+      "kit": "kit_vaso",
+      "x": 25.905,
+      "z": 1.26,
       "sx": 0.38,
-      "sz": 0.62,
+      "sz": 0.68,
       "y0": 0.0,
-      "sy": 0.42,
-      "color": "#e8e6e1",
+      "sy": 0.8,
+      "dir": 0,
+      "collide": true,
       "xz": [
-        25.59,
-        2.32,
-        25.97,
-        2.94
+        25.715,
+        0.92,
+        26.095,
+        1.6
       ]
     },
     {
       "room": "I.S.F. PAC.",
       "floor": "terreo",
       "kind": "lavatorio",
-      "x": 25.81,
-      "z": 3.43,
-      "sx": 0.48,
-      "sz": 0.38,
-      "y0": 0.75,
-      "sy": 0.18,
-      "color": "#e8e6e1",
+      "kit": "kit_lavatorio",
+      "x": 26.0,
+      "z": 3.68,
+      "sx": 0.52,
+      "sz": 0.84,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 270,
+      "collide": true,
       "xz": [
-        25.57,
-        3.24,
-        26.05,
-        3.62
+        25.74,
+        3.26,
+        26.26,
+        4.1
+      ]
+    },
+    {
+      "room": "I.S.F. PAC.",
+      "floor": "terreo",
+      "kind": "espelho",
+      "kit": "kit_espelho",
+      "x": 26.3,
+      "z": 3.68,
+      "sx": 0.04,
+      "sz": 0.6,
+      "y0": 0.0,
+      "sy": 1.86,
+      "dir": 270,
+      "collide": false,
+      "xz": [
+        26.28,
+        3.38,
+        26.32,
+        3.98
       ]
     },
     {
       "room": "I.S.M. PAC.",
       "floor": "terreo",
       "kind": "vaso",
+      "kit": "kit_vaso",
       "x": 27.865,
-      "z": 2.47,
+      "z": 3.92,
       "sx": 0.38,
-      "sz": 0.62,
+      "sz": 0.68,
       "y0": 0.0,
-      "sy": 0.42,
-      "color": "#e8e6e1",
+      "sy": 0.8,
+      "dir": 180,
+      "collide": true,
       "xz": [
         27.675,
-        2.16,
+        3.58,
         28.055,
-        2.78
-      ]
-    },
-    {
-      "room": "I.S.M. PAC.",
-      "floor": "terreo",
-      "kind": "lavatorio",
-      "x": 27.865,
-      "z": 4.07,
-      "sx": 0.48,
-      "sz": 0.38,
-      "y0": 0.75,
-      "sy": 0.18,
-      "color": "#e8e6e1",
-      "xz": [
-        27.625,
-        3.88,
-        28.105,
         4.26
       ]
     },
@@ -1133,273 +1881,1805 @@
       "room": "INFUSÃO",
       "floor": "terreo",
       "kind": "poltrona",
+      "kit": "kit_poltrona",
       "x": 29.58,
-      "z": 2.38,
-      "sx": 0.7,
-      "sz": 1.5,
+      "z": 2.48,
+      "sx": 0.78,
+      "sz": 1.28,
       "y0": 0.0,
-      "sy": 0.55,
-      "color": "#5a6a70",
+      "sy": 1.12,
+      "dir": 180,
+      "collide": true,
       "xz": [
-        29.23,
-        1.63,
-        29.93,
-        3.13
+        29.19,
+        1.84,
+        29.97,
+        3.12
+      ]
+    },
+    {
+      "room": "INFUSÃO",
+      "floor": "terreo",
+      "kind": "poltrona",
+      "kit": "kit_poltrona",
+      "x": 29.9,
+      "z": 1.245,
+      "sx": 1.28,
+      "sz": 0.78,
+      "y0": 0.0,
+      "sy": 1.12,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        29.26,
+        0.855,
+        30.54,
+        1.635
       ]
     },
     {
       "room": "INFUSÃO",
       "floor": "terreo",
       "kind": "mesinha",
+      "kit": "kit_mesinha",
+      "x": 30.28,
+      "z": 2.86,
+      "sx": 0.56,
+      "sz": 0.56,
+      "y0": 0.0,
+      "sy": 0.44,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        30.0,
+        2.58,
+        30.56,
+        3.14
+      ]
+    },
+    {
+      "room": "INFUSÃO",
+      "floor": "terreo",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 28.81,
+      "z": 1.945,
+      "sx": 0.42,
+      "sz": 0.82,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        28.6,
+        1.535,
+        29.02,
+        2.355
+      ]
+    },
+    {
+      "room": "INFUSÃO",
+      "floor": "terreo",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 28.88,
+      "z": 2.95,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        28.67,
+        2.74,
+        29.09,
+        3.16
+      ]
+    },
+    {
+      "room": "INFUSÃO",
+      "floor": "terreo",
+      "kind": "quadro",
+      "kit": "kit_quadro1",
       "x": 29.58,
-      "z": 0.96,
-      "sx": 0.4,
-      "sz": 0.4,
+      "z": 3.24,
+      "sx": 0.68,
+      "sz": 0.04,
+      "y0": 0.0,
+      "sy": 1.74,
+      "dir": 180,
+      "collide": false,
+      "xz": [
+        29.24,
+        3.22,
+        29.92,
+        3.26
+      ]
+    },
+    {
+      "room": "RECEPÇÃO / ESPERA",
+      "floor": "terreo",
+      "kind": "balcao",
+      "kit": "kit_balcao",
+      "x": 16.075,
+      "z": 6.63,
+      "sx": 2.24,
+      "sz": 0.74,
+      "y0": 0.0,
+      "sy": 1.12,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        14.955,
+        6.26,
+        17.195,
+        7.0
+      ]
+    },
+    {
+      "room": "RECEPÇÃO / ESPERA",
+      "floor": "terreo",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 15.08,
+      "z": 6.025,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        14.87,
+        5.815,
+        15.29,
+        6.235
+      ]
+    },
+    {
+      "room": "ESPERA SUL",
+      "floor": "terreo",
+      "kind": "sofa",
+      "kit": "kit_sofa",
+      "x": 16.075,
+      "z": 3.26,
+      "sx": 1.82,
+      "sz": 0.8,
+      "y0": 0.0,
+      "sy": 0.73,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        15.165,
+        2.86,
+        16.985,
+        3.66
+      ]
+    },
+    {
+      "room": "ESPERA SUL",
+      "floor": "terreo",
+      "kind": "banco_curto",
+      "kit": "kit_banco_curto",
+      "x": 16.075,
+      "z": 0.81,
+      "sx": 1.12,
+      "sz": 0.48,
+      "y0": 0.0,
+      "sy": 0.82,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        15.515,
+        0.57,
+        16.635,
+        1.05
+      ]
+    },
+    {
+      "room": "ESPERA SUL",
+      "floor": "terreo",
+      "kind": "cadeira",
+      "kit": "kit_cadeira",
+      "x": 17.02,
+      "z": 2.125,
+      "sx": 0.52,
+      "sz": 0.5,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        16.76,
+        1.875,
+        17.28,
+        2.375
+      ]
+    },
+    {
+      "room": "ESPERA SUL",
+      "floor": "terreo",
+      "kind": "cadeira",
+      "kit": "kit_cadeira",
+      "x": 17.02,
+      "z": 1.425,
+      "sx": 0.52,
+      "sz": 0.5,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        16.76,
+        1.175,
+        17.28,
+        1.675
+      ]
+    },
+    {
+      "room": "ESPERA SUL",
+      "floor": "terreo",
+      "kind": "mesinha",
+      "kit": "kit_mesinha",
+      "x": 16.075,
+      "z": 2.41,
+      "sx": 0.56,
+      "sz": 0.56,
+      "y0": 0.0,
+      "sy": 0.44,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        15.795,
+        2.13,
+        16.355,
+        2.69
+      ]
+    },
+    {
+      "room": "ESPERA SUL",
+      "floor": "terreo",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 15.08,
+      "z": 2.125,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        14.87,
+        1.915,
+        15.29,
+        2.335
+      ]
+    },
+    {
+      "room": "ESPERA SUL",
+      "floor": "terreo",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 15.08,
+      "z": 1.425,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        14.87,
+        1.215,
+        15.29,
+        1.635
+      ]
+    },
+    {
+      "room": "ESPERA SUL",
+      "floor": "terreo",
+      "kind": "quadro",
+      "kit": "kit_quadro2",
+      "x": 16.075,
+      "z": 3.76,
+      "sx": 0.68,
+      "sz": 0.04,
+      "y0": 0.0,
+      "sy": 1.74,
+      "dir": 180,
+      "collide": false,
+      "xz": [
+        15.735,
+        3.74,
+        16.415,
+        3.78
+      ]
+    },
+    {
+      "room": "ESPERA NORTE",
+      "floor": "terreo",
+      "kind": "banco",
+      "kit": "kit_banco",
+      "x": 19.55,
+      "z": 7.61,
+      "sx": 1.52,
+      "sz": 0.48,
+      "y0": 0.0,
+      "sy": 0.82,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        18.79,
+        7.37,
+        20.31,
+        7.85
+      ]
+    },
+    {
+      "room": "ESPERA NORTE",
+      "floor": "terreo",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 20.6,
+      "z": 7.66,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        20.39,
+        7.45,
+        20.81,
+        7.87
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 01",
+      "floor": "pav2",
+      "kind": "mesa",
+      "kit": "kit_mesa",
+      "x": 16.375,
+      "z": 8.64,
+      "sx": 1.44,
+      "sz": 0.76,
+      "y0": 0.0,
+      "sy": 0.76,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        15.655,
+        8.26,
+        17.095,
+        9.02
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 01",
+      "floor": "pav2",
+      "kind": "cadeira_braco",
+      "kit": "kit_cadeira_braco",
+      "x": 16.375,
+      "z": 9.38,
+      "sx": 0.54,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        16.105,
+        9.12,
+        16.645,
+        9.64
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 01",
+      "floor": "pav2",
+      "kind": "cadeira",
+      "kit": "kit_cadeira",
+      "x": 16.375,
+      "z": 7.74,
+      "sx": 0.5,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        16.125,
+        7.48,
+        16.625,
+        8.0
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 01",
+      "floor": "pav2",
+      "kind": "maca",
+      "kit": "kit_maca",
+      "x": 15.675,
+      "z": 6.56,
+      "sx": 1.9,
+      "sz": 0.68,
+      "y0": 0.0,
+      "sy": 0.86,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        14.725,
+        6.22,
+        16.625,
+        6.9
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 01",
+      "floor": "pav2",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 17.075,
+      "z": 9.45,
+      "sx": 0.82,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        16.665,
+        9.24,
+        17.485,
+        9.66
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 01",
+      "floor": "pav2",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 15.675,
+      "z": 9.47,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        15.465,
+        9.26,
+        15.885,
+        9.68
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 02",
+      "floor": "pav2",
+      "kind": "mesa",
+      "kit": "kit_mesa",
+      "x": 20.54,
+      "z": 7.93,
+      "sx": 0.76,
+      "sz": 1.44,
+      "y0": 0.0,
+      "sy": 0.76,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        20.16,
+        7.21,
+        20.92,
+        8.65
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 02",
+      "floor": "pav2",
+      "kind": "cadeira_braco",
+      "kit": "kit_cadeira_braco",
+      "x": 21.28,
+      "z": 7.93,
+      "sx": 0.52,
+      "sz": 0.54,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        21.02,
+        7.66,
+        21.54,
+        8.2
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 02",
+      "floor": "pav2",
+      "kind": "cadeira",
+      "kit": "kit_cadeira",
+      "x": 19.64,
+      "z": 7.93,
+      "sx": 0.52,
+      "sz": 0.5,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        19.38,
+        7.68,
+        19.9,
+        8.18
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 02",
+      "floor": "pav2",
+      "kind": "maca",
+      "kit": "kit_maca",
+      "x": 18.81,
+      "z": 8.28,
+      "sx": 0.68,
+      "sz": 1.9,
+      "y0": 0.0,
+      "sy": 0.86,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        18.47,
+        7.33,
+        19.15,
+        9.23
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 02",
+      "floor": "pav2",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 20.005,
+      "z": 9.45,
+      "sx": 0.82,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        19.595,
+        9.24,
+        20.415,
+        9.66
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 02",
+      "floor": "pav2",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 20.705,
+      "z": 9.47,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        20.495,
+        9.26,
+        20.915,
+        9.68
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 06",
+      "floor": "pav2",
+      "kind": "mesa",
+      "kit": "kit_mesa",
+      "x": 23.505,
+      "z": 8.64,
+      "sx": 1.44,
+      "sz": 0.76,
+      "y0": 0.0,
+      "sy": 0.76,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        22.785,
+        8.26,
+        24.225,
+        9.02
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 06",
+      "floor": "pav2",
+      "kind": "cadeira_braco",
+      "kit": "kit_cadeira_braco",
+      "x": 23.505,
+      "z": 9.38,
+      "sx": 0.54,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        23.235,
+        9.12,
+        23.775,
+        9.64
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 06",
+      "floor": "pav2",
+      "kind": "cadeira",
+      "kit": "kit_cadeira",
+      "x": 23.505,
+      "z": 7.74,
+      "sx": 0.5,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        23.255,
+        7.48,
+        23.755,
+        8.0
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 06",
+      "floor": "pav2",
+      "kind": "maca",
+      "kit": "kit_maca",
+      "x": 24.71,
+      "z": 8.3,
+      "sx": 0.68,
+      "sz": 1.9,
+      "y0": 0.0,
+      "sy": 0.86,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        24.37,
+        7.35,
+        25.05,
+        9.25
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 06",
+      "floor": "pav2",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 22.805,
+      "z": 9.45,
+      "sx": 0.82,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        22.395,
+        9.24,
+        23.215,
+        9.66
+      ]
+    },
+    {
+      "room": "CONSULT. INDIF. 06",
+      "floor": "pav2",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 24.205,
+      "z": 9.47,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        23.995,
+        9.26,
+        24.415,
+        9.68
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 03",
+      "floor": "pav2",
+      "kind": "mesa",
+      "kit": "kit_mesa",
+      "x": 16.175,
+      "z": 1.36,
+      "sx": 1.44,
+      "sz": 0.76,
+      "y0": 0.0,
+      "sy": 0.76,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        15.455,
+        0.98,
+        16.895,
+        1.74
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 03",
+      "floor": "pav2",
+      "kind": "cadeira_braco",
+      "kit": "kit_cadeira_braco",
+      "x": 16.175,
+      "z": 0.62,
+      "sx": 0.54,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        15.905,
+        0.36,
+        16.445,
+        0.88
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 03",
+      "floor": "pav2",
+      "kind": "cadeira",
+      "kit": "kit_cadeira",
+      "x": 16.175,
+      "z": 2.26,
+      "sx": 0.5,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        15.925,
+        2.0,
+        16.425,
+        2.52
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 03",
+      "floor": "pav2",
+      "kind": "maca",
+      "kit": "kit_maca",
+      "x": 17.3,
+      "z": 1.77,
+      "sx": 0.68,
+      "sz": 1.9,
+      "y0": 0.0,
+      "sy": 0.86,
+      "dir": 270,
+      "collide": true,
+      "xz": [
+        16.96,
+        0.82,
+        17.64,
+        2.72
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 03",
+      "floor": "pav2",
+      "kind": "armario_baixo",
+      "kit": "kit_armario_baixo",
+      "x": 16.875,
+      "z": 0.55,
+      "sx": 0.82,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 1.08,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        16.465,
+        0.34,
+        17.285,
+        0.76
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 03",
+      "floor": "pav2",
+      "kind": "quadro",
+      "kit": "kit_quadro3",
+      "x": 16.175,
+      "z": 0.24,
+      "sx": 0.68,
+      "sz": 0.04,
+      "y0": 0.0,
+      "sy": 1.74,
+      "dir": 0,
+      "collide": false,
+      "xz": [
+        15.835,
+        0.22,
+        16.515,
+        0.26
+      ]
+    },
+    {
+      "room": "CONSULT. PEDIATRIA 03",
+      "floor": "pav2",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 15.475,
+      "z": 0.53,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        15.265,
+        0.32,
+        15.685,
+        0.74
+      ]
+    },
+    {
+      "room": "I.S. FEM / FRALDÁRIO",
+      "floor": "pav2",
+      "kind": "vaso",
+      "kit": "kit_vaso",
+      "x": 14.99,
+      "z": 5.055,
+      "sx": 0.68,
+      "sz": 0.38,
+      "y0": 0.0,
+      "sy": 0.8,
+      "dir": 90,
+      "collide": true,
+      "xz": [
+        14.65,
+        4.865,
+        15.33,
+        5.245
+      ]
+    },
+    {
+      "room": "I.S. FEM / FRALDÁRIO",
+      "floor": "pav2",
+      "kind": "lavatorio",
+      "kit": "kit_lavatorio",
+      "x": 15.55,
+      "z": 4.5,
+      "sx": 0.84,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        15.13,
+        4.24,
+        15.97,
+        4.76
+      ]
+    },
+    {
+      "room": "I.S. FEM / FRALDÁRIO",
+      "floor": "pav2",
+      "kind": "espelho",
+      "kit": "kit_espelho",
+      "x": 15.55,
+      "z": 4.2,
+      "sx": 0.6,
+      "sz": 0.04,
+      "y0": 0.0,
+      "sy": 1.86,
+      "dir": 0,
+      "collide": false,
+      "xz": [
+        15.25,
+        4.18,
+        15.85,
+        4.22
+      ]
+    },
+    {
+      "room": "ESPERA",
+      "floor": "pav2",
+      "kind": "sofa",
+      "kit": "kit_sofa",
+      "x": 22.9,
+      "z": 5.06,
+      "sx": 1.82,
+      "sz": 0.8,
+      "y0": 0.0,
+      "sy": 0.73,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        21.99,
+        4.66,
+        23.81,
+        5.46
+      ]
+    },
+    {
+      "room": "ESPERA",
+      "floor": "pav2",
+      "kind": "banco_curto",
+      "kit": "kit_banco_curto",
+      "x": 22.9,
+      "z": 3.61,
+      "sx": 1.12,
+      "sz": 0.48,
+      "y0": 0.0,
+      "sy": 0.82,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        22.34,
+        3.37,
+        23.46,
+        3.85
+      ]
+    },
+    {
+      "room": "ESPERA",
+      "floor": "pav2",
+      "kind": "cadeira",
+      "kit": "kit_cadeira",
+      "x": 24.3,
+      "z": 5.22,
+      "sx": 0.5,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        24.05,
+        4.96,
+        24.55,
+        5.48
+      ]
+    },
+    {
+      "room": "ESPERA",
+      "floor": "pav2",
+      "kind": "cadeira",
+      "kit": "kit_cadeira",
+      "x": 21.5,
+      "z": 5.22,
+      "sx": 0.5,
+      "sz": 0.52,
+      "y0": 0.0,
+      "sy": 0.88,
+      "dir": 180,
+      "collide": true,
+      "xz": [
+        21.25,
+        4.96,
+        21.75,
+        5.48
+      ]
+    },
+    {
+      "room": "ESPERA",
+      "floor": "pav2",
+      "kind": "mesinha",
+      "kit": "kit_mesinha",
+      "x": 22.9,
+      "z": 4.21,
+      "sx": 0.56,
+      "sz": 0.56,
+      "y0": 0.0,
+      "sy": 0.44,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        22.62,
+        3.93,
+        23.18,
+        4.49
+      ]
+    },
+    {
+      "room": "ESPERA",
+      "floor": "pav2",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 23.95,
+      "z": 3.58,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        23.74,
+        3.37,
+        24.16,
+        3.79
+      ]
+    },
+    {
+      "room": "ESPERA",
+      "floor": "pav2",
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 21.85,
+      "z": 3.58,
+      "sx": 0.42,
+      "sz": 0.42,
+      "y0": 0.0,
+      "sy": 0.91,
+      "dir": 0,
+      "collide": true,
+      "xz": [
+        21.64,
+        3.37,
+        22.06,
+        3.79
+      ]
+    },
+    {
+      "room": "ESPERA",
+      "floor": "pav2",
+      "kind": "quadro",
+      "kit": "kit_quadro1",
+      "x": 22.9,
+      "z": 3.29,
+      "sx": 0.68,
+      "sz": 0.04,
+      "y0": 0.0,
+      "sy": 1.74,
+      "dir": 0,
+      "collide": false,
+      "xz": [
+        22.56,
+        3.27,
+        23.24,
+        3.31
+      ]
+    },
+    {
+      "room": "ESPAÇO KIDS",
+      "floor": "pav2",
+      "kind": "mesa_kids",
+      "kit": "kit_mesa_kids",
+      "x": 23.75,
+      "z": 1.6,
+      "sx": 0.72,
+      "sz": 0.72,
       "y0": 0.0,
       "sy": 0.5,
-      "color": "#8a6e4b",
+      "dir": 0,
+      "collide": true,
       "xz": [
-        29.38,
-        0.76,
-        29.78,
-        1.16
+        23.39,
+        1.24,
+        24.11,
+        1.96
       ]
     },
     {
-      "room": "CONSULT. PEDIATRIA 01",
+      "room": "ESPAÇO KIDS",
       "floor": "pav2",
-      "kind": "mesa",
-      "x": 16.375,
-      "z": 9.325,
-      "sx": 1.4,
-      "sz": 0.65,
+      "kind": "cadeira_kids",
+      "kit": "kit_cadeira_kids",
+      "x": 23.75,
+      "z": 2.15,
+      "sx": 0.36,
+      "sz": 0.36,
       "y0": 0.0,
-      "sy": 0.75,
-      "color": "#6b5344",
+      "sy": 0.64,
+      "dir": 180,
+      "collide": true,
       "xz": [
-        15.675,
-        9.0,
-        17.075,
-        9.65
+        23.57,
+        1.97,
+        23.93,
+        2.33
       ]
     },
     {
-      "room": "CONSULT. PEDIATRIA 01",
+      "room": "ESPAÇO KIDS",
       "floor": "pav2",
-      "kind": "cadeira",
-      "x": 16.375,
-      "z": 7.93,
-      "sx": 0.48,
-      "sz": 0.48,
+      "kind": "cadeira_kids",
+      "kit": "kit_cadeira_kids",
+      "x": 23.75,
+      "z": 1.05,
+      "sx": 0.36,
+      "sz": 0.36,
       "y0": 0.0,
-      "sy": 0.46,
-      "color": "#3a434c",
+      "sy": 0.64,
+      "dir": 0,
+      "collide": true,
       "xz": [
-        16.135,
-        7.69,
-        16.615,
-        8.17
+        23.57,
+        0.87,
+        23.93,
+        1.23
       ]
     },
     {
-      "room": "CONSULT. PEDIATRIA 02",
+      "room": "ESPAÇO KIDS",
       "floor": "pav2",
-      "kind": "mesa",
-      "x": 20.85,
-      "z": 7.93,
-      "sx": 1.4,
-      "sz": 0.65,
+      "kind": "planta",
+      "kit": "kit_planta",
+      "x": 24.44,
+      "z": 1.6,
+      "sx": 0.42,
+      "sz": 0.42,
       "y0": 0.0,
-      "sy": 0.75,
-      "color": "#6b5344",
+      "sy": 0.91,
+      "dir": 270,
+      "collide": true,
       "xz": [
-        20.15,
-        7.605,
-        21.55,
-        8.255
-      ]
-    },
-    {
-      "room": "CONSULT. PEDIATRIA 02",
-      "floor": "pav2",
-      "kind": "cadeira",
-      "x": 19.505,
-      "z": 7.93,
-      "sx": 0.48,
-      "sz": 0.48,
-      "y0": 0.0,
-      "sy": 0.46,
-      "color": "#3a434c",
-      "xz": [
-        19.265,
-        7.69,
-        19.745,
-        8.17
-      ]
-    },
-    {
-      "room": "CONSULT. INDIF. 06",
-      "floor": "pav2",
-      "kind": "mesa",
-      "x": 23.505,
-      "z": 9.325,
-      "sx": 1.4,
-      "sz": 0.65,
-      "y0": 0.0,
-      "sy": 0.75,
-      "color": "#6b5344",
-      "xz": [
-        22.805,
-        9.0,
-        24.205,
-        9.65
-      ]
-    },
-    {
-      "room": "CONSULT. INDIF. 06",
-      "floor": "pav2",
-      "kind": "cadeira",
-      "x": 23.505,
-      "z": 7.95,
-      "sx": 0.48,
-      "sz": 0.48,
-      "y0": 0.0,
-      "sy": 0.46,
-      "color": "#3a434c",
-      "xz": [
-        23.265,
-        7.71,
-        23.745,
-        8.19
-      ]
-    },
-    {
-      "room": "CONSULT. PEDIATRIA 03",
-      "floor": "pav2",
-      "kind": "mesa",
-      "x": 16.175,
-      "z": 0.675,
-      "sx": 1.4,
-      "sz": 0.65,
-      "y0": 0.0,
-      "sy": 0.75,
-      "color": "#6b5344",
-      "xz": [
-        15.475,
-        0.35,
-        16.875,
-        1.0
-      ]
-    },
-    {
-      "room": "CONSULT. PEDIATRIA 03",
-      "floor": "pav2",
-      "kind": "cadeira",
-      "x": 16.175,
-      "z": 2.12,
-      "sx": 0.48,
-      "sz": 0.48,
-      "y0": 0.0,
-      "sy": 0.46,
-      "color": "#3a434c",
-      "xz": [
-        15.935,
-        1.88,
-        16.415,
-        2.36
-      ]
-    },
-    {
-      "room": "I.S. FEM / FRALDÁRIO",
-      "floor": "pav2",
-      "kind": "vaso",
-      "x": 14.86,
-      "z": 5.055,
-      "sx": 0.38,
-      "sz": 0.62,
-      "y0": 0.0,
-      "sy": 0.42,
-      "color": "#e8e6e1",
-      "xz": [
-        14.67,
-        4.745,
-        15.05,
-        5.365
-      ]
-    },
-    {
-      "room": "I.S. FEM / FRALDÁRIO",
-      "floor": "pav2",
-      "kind": "lavatorio",
-      "x": 15.55,
-      "z": 5.66,
-      "sx": 0.48,
-      "sz": 0.38,
-      "y0": 0.75,
-      "sy": 0.18,
-      "color": "#e8e6e1",
-      "xz": [
-        15.31,
-        5.47,
-        15.79,
-        5.85
-      ]
-    },
-    {
-      "room": "I.S. FEM / FRALDÁRIO",
-      "floor": "pav2",
-      "kind": "trocador",
-      "x": 15.55,
-      "z": 4.505,
-      "sx": 0.8,
-      "sz": 0.45,
-      "y0": 0.0,
-      "sy": 0.9,
-      "color": "#8a6e4b",
-      "xz": [
-        15.15,
-        4.28,
-        15.95,
-        4.73
-      ]
-    },
-    {
-      "room": "I.S. MASC.",
-      "floor": "pav2",
-      "kind": "vaso",
-      "x": 17.55,
-      "z": 5.055,
-      "sx": 0.38,
-      "sz": 0.62,
-      "y0": 0.0,
-      "sy": 0.42,
-      "color": "#e8e6e1",
-      "xz": [
-        17.36,
-        4.745,
-        17.74,
-        5.365
-      ]
-    },
-    {
-      "room": "I.S. MASC.",
-      "floor": "pav2",
-      "kind": "lavatorio",
-      "x": 17.205,
-      "z": 5.66,
-      "sx": 0.48,
-      "sz": 0.38,
-      "y0": 0.75,
-      "sy": 0.18,
-      "color": "#e8e6e1",
-      "xz": [
-        16.965,
-        5.47,
-        17.445,
-        5.85
+        24.23,
+        1.39,
+        24.65,
+        1.81
       ]
     }
   ],
+  "floors": [
+    {
+      "name": "CONSULT. INDIF. 01",
+      "floor": "terreo",
+      "kind": "consultorio",
+      "x0": 17.95,
+      "x1": 21.35,
+      "z0": 13.86,
+      "z1": 17.08,
+      "mat": "porcelain"
+    },
+    {
+      "name": "CONSULT. INDIF. 02",
+      "floor": "terreo",
+      "kind": "consultorio",
+      "x0": 21.46,
+      "x1": 24.85,
+      "z0": 13.86,
+      "z1": 17.08,
+      "mat": "porcelain"
+    },
+    {
+      "name": "CONSULT. INDIF. 03",
+      "floor": "terreo",
+      "kind": "consultorio",
+      "x0": 24.96,
+      "x1": 28.35,
+      "z0": 13.86,
+      "z1": 17.08,
+      "mat": "porcelain"
+    },
+    {
+      "name": "CONSULT. UROLOGIA / GINECOLOGIA",
+      "floor": "terreo",
+      "kind": "consultorio",
+      "x0": 28.47,
+      "x1": 32.55,
+      "z0": 13.87,
+      "z1": 17.08,
+      "mat": "porcelain"
+    },
+    {
+      "name": "TESTE ERGOMÉTRICO",
+      "floor": "terreo",
+      "kind": "exame",
+      "x0": 17.96,
+      "x1": 20.94,
+      "z0": 8.11,
+      "z1": 12.16,
+      "mat": "porcelain"
+    },
+    {
+      "name": "VESTIÁRIO",
+      "floor": "terreo",
+      "kind": "vestiario",
+      "x0": 21.05,
+      "x1": 22.55,
+      "z0": 8.11,
+      "z1": 9.98,
+      "mat": "vinyl"
+    },
+    {
+      "name": "ULTRASSONOGRAFIA",
+      "floor": "terreo",
+      "kind": "exame",
+      "x0": 22.65,
+      "x1": 25.04,
+      "z0": 8.11,
+      "z1": 12.1,
+      "mat": "porcelain"
+    },
+    {
+      "name": "SALA DE PROCEDIMENTOS",
+      "floor": "terreo",
+      "kind": "exame",
+      "x0": 25.17,
+      "x1": 28.05,
+      "z0": 8.11,
+      "z1": 12.1,
+      "mat": "porcelain"
+    },
+    {
+      "name": "CONSULT. INDIF. 04",
+      "floor": "terreo",
+      "kind": "consultorio",
+      "x0": 29.75,
+      "x1": 32.55,
+      "z0": 7.94,
+      "z1": 12.1,
+      "mat": "porcelain"
+    },
+    {
+      "name": "SALA DE UTILIDADES",
+      "floor": "terreo",
+      "kind": "utilidades",
+      "x0": 29.73,
+      "x1": 32.55,
+      "z0": 5.76,
+      "z1": 7.82,
+      "mat": "porcelain"
+    },
+    {
+      "name": "CONSULT. INDIF. 05",
+      "floor": "terreo",
+      "kind": "consultorio",
+      "x0": 29.75,
+      "x1": 32.55,
+      "z0": 3.45,
+      "z1": 5.62,
+      "mat": "porcelain"
+    },
+    {
+      "name": "T.I.",
+      "floor": "terreo",
+      "kind": "ti",
+      "x0": 23.45,
+      "x1": 24.45,
+      "z0": 5.98,
+      "z1": 8.0,
+      "mat": "porcelain"
+    },
+    {
+      "name": "I.S. NORTE",
+      "floor": "terreo",
+      "kind": "wc",
+      "x0": 30.96,
+      "x1": 32.55,
+      "z0": 12.21,
+      "z1": 13.7,
+      "mat": "ceramic"
+    },
+    {
+      "name": "I.S. CENTRO",
+      "floor": "terreo",
+      "kind": "wc",
+      "x0": 21.05,
+      "x1": 22.54,
+      "z0": 11.19,
+      "z1": 12.11,
+      "mat": "ceramic"
+    },
+    {
+      "name": "I.S.M. FUNC.",
+      "floor": "terreo",
+      "kind": "wc",
+      "x0": 25.76,
+      "x1": 26.85,
+      "z0": 6.01,
+      "z1": 8.0,
+      "mat": "ceramic"
+    },
+    {
+      "name": "I.S.F. FUNC.",
+      "floor": "terreo",
+      "kind": "wc",
+      "x0": 26.95,
+      "x1": 28.05,
+      "z0": 5.99,
+      "z1": 8.0,
+      "mat": "ceramic"
+    },
+    {
+      "name": "I.S. P.C.D. PAC.",
+      "floor": "terreo",
+      "kind": "wc",
+      "x0": 22.88,
+      "x1": 24.45,
+      "z0": 1.95,
+      "z1": 5.9,
+      "mat": "ceramic"
+    },
+    {
+      "name": "I.S.F. PAC.",
+      "floor": "terreo",
+      "kind": "wc",
+      "x0": 25.47,
+      "x1": 26.34,
+      "z0": 0.82,
+      "z1": 4.44,
+      "mat": "ceramic"
+    },
+    {
+      "name": "I.S.M. PAC.",
+      "floor": "terreo",
+      "kind": "wc",
+      "x0": 27.38,
+      "x1": 28.35,
+      "z0": 2.04,
+      "z1": 4.36,
+      "mat": "ceramic"
+    },
+    {
+      "name": "INFUSÃO",
+      "floor": "terreo",
+      "kind": "infusao",
+      "x0": 28.46,
+      "x1": 30.7,
+      "z0": 0.61,
+      "z1": 3.28,
+      "mat": "vinyl"
+    },
+    {
+      "name": "RECEPÇÃO / ESPERA",
+      "floor": "terreo",
+      "kind": "recepcao",
+      "x0": 14.75,
+      "x1": 17.4,
+      "z0": 5.35,
+      "z1": 7.4,
+      "mat": "porcelain"
+    },
+    {
+      "name": "ESPERA SUL",
+      "floor": "terreo",
+      "kind": "espera",
+      "x0": 14.75,
+      "x1": 17.4,
+      "z0": 0.45,
+      "z1": 3.8,
+      "mat": "vinyl"
+    },
+    {
+      "name": "ESPERA NORTE",
+      "floor": "terreo",
+      "kind": "espera_faixa",
+      "x0": 17.9,
+      "x1": 21.2,
+      "z0": 6.9,
+      "z1": 7.95,
+      "mat": "vinyl"
+    },
+    {
+      "name": "CONSULT. PEDIATRIA 01",
+      "floor": "pav2",
+      "kind": "consultorio",
+      "x0": 14.55,
+      "x1": 18.2,
+      "z0": 6.06,
+      "z1": 9.8,
+      "mat": "porcelain"
+    },
+    {
+      "name": "CONSULT. PEDIATRIA 02",
+      "floor": "pav2",
+      "kind": "consultorio",
+      "x0": 18.31,
+      "x1": 21.7,
+      "z0": 6.06,
+      "z1": 9.8,
+      "mat": "porcelain"
+    },
+    {
+      "name": "CONSULT. INDIF. 06",
+      "floor": "pav2",
+      "kind": "consultorio",
+      "x0": 21.8,
+      "x1": 25.21,
+      "z0": 6.1,
+      "z1": 9.8,
+      "mat": "porcelain"
+    },
+    {
+      "name": "CONSULT. PEDIATRIA 03",
+      "floor": "pav2",
+      "kind": "consultorio",
+      "x0": 14.55,
+      "x1": 17.8,
+      "z0": 0.2,
+      "z1": 4.04,
+      "mat": "porcelain"
+    },
+    {
+      "name": "I.S. FEM / FRALDÁRIO",
+      "floor": "pav2",
+      "kind": "wc_fraldario",
+      "x0": 14.55,
+      "x1": 16.55,
+      "z0": 4.16,
+      "z1": 5.95,
+      "mat": "ceramic"
+    },
+    {
+      "name": "I.S. MASC.",
+      "floor": "pav2",
+      "kind": "wc",
+      "x0": 16.55,
+      "x1": 17.86,
+      "z0": 4.16,
+      "z1": 5.95,
+      "mat": "ceramic"
+    },
+    {
+      "name": "ESPERA",
+      "floor": "pav2",
+      "kind": "espera",
+      "x0": 21.1,
+      "x1": 24.7,
+      "z0": 3.25,
+      "z1": 5.6,
+      "mat": "vinyl"
+    },
+    {
+      "name": "ESPAÇO KIDS",
+      "floor": "pav2",
+      "kind": "kids",
+      "x0": 22.75,
+      "x1": 24.75,
+      "z0": 0.75,
+      "z1": 2.45,
+      "mat": "vinyl"
+    }
+  ],
+  "lights": [
+    {
+      "name": "CONSULT. INDIF. 01",
+      "floor": "terreo",
+      "x": 19.65,
+      "z": 15.47,
+      "y": 3.73,
+      "intensity": 4.88,
+      "distance": 4.76,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "CONSULT. INDIF. 02",
+      "floor": "terreo",
+      "x": 23.155,
+      "z": 15.47,
+      "y": 3.73,
+      "intensity": 4.87,
+      "distance": 4.75,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "CONSULT. INDIF. 03",
+      "floor": "terreo",
+      "x": 26.655,
+      "z": 15.47,
+      "y": 3.73,
+      "intensity": 4.87,
+      "distance": 4.75,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "CONSULT. UROLOGIA / GINECOLOGIA",
+      "floor": "terreo",
+      "x": 30.51,
+      "z": 15.475,
+      "y": 3.73,
+      "intensity": 5.05,
+      "distance": 5.71,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "TESTE ERGOMÉTRICO",
+      "floor": "terreo",
+      "x": 19.45,
+      "z": 10.135,
+      "y": 3.73,
+      "intensity": 4.97,
+      "distance": 5.67,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "VESTIÁRIO",
+      "floor": "terreo",
+      "x": 21.8,
+      "z": 9.045,
+      "y": 3.73,
+      "intensity": 4.22,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "ULTRASSONOGRAFIA",
+      "floor": "terreo",
+      "x": 23.845,
+      "z": 10.105,
+      "y": 3.73,
+      "intensity": 4.76,
+      "distance": 5.59,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "SALA DE PROCEDIMENTOS",
+      "floor": "terreo",
+      "x": 26.61,
+      "z": 10.105,
+      "y": 3.73,
+      "intensity": 4.92,
+      "distance": 5.59,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "CONSULT. INDIF. 04",
+      "floor": "terreo",
+      "x": 31.15,
+      "z": 10.02,
+      "y": 3.73,
+      "intensity": 4.93,
+      "distance": 5.82,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "SALA DE UTILIDADES",
+      "floor": "terreo",
+      "x": 31.14,
+      "z": 6.79,
+      "y": 3.73,
+      "intensity": 4.46,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "CONSULT. INDIF. 05",
+      "floor": "terreo",
+      "x": 31.15,
+      "z": 4.535,
+      "y": 3.73,
+      "intensity": 4.49,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "T.I.",
+      "floor": "terreo",
+      "x": 23.95,
+      "z": 6.99,
+      "y": 3.73,
+      "intensity": 4.16,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "I.S. NORTE",
+      "floor": "terreo",
+      "x": 31.755,
+      "z": 12.955,
+      "y": 3.73,
+      "intensity": 4.19,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "I.S. CENTRO",
+      "floor": "terreo",
+      "x": 21.795,
+      "z": 11.65,
+      "y": 3.73,
+      "intensity": 4.11,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "I.S.M. FUNC.",
+      "floor": "terreo",
+      "x": 26.305,
+      "z": 7.005,
+      "y": 3.73,
+      "intensity": 4.17,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "I.S.F. FUNC.",
+      "floor": "terreo",
+      "x": 27.5,
+      "z": 6.995,
+      "y": 3.73,
+      "intensity": 4.18,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "I.S. P.C.D. PAC.",
+      "floor": "terreo",
+      "x": 23.665,
+      "z": 3.925,
+      "y": 3.73,
+      "intensity": 4.5,
+      "distance": 5.53,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "I.S.F. PAC.",
+      "floor": "terreo",
+      "x": 25.905,
+      "z": 2.63,
+      "y": 3.73,
+      "intensity": 4.25,
+      "distance": 5.07,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "I.S.M. PAC.",
+      "floor": "terreo",
+      "x": 27.865,
+      "z": 3.2,
+      "y": 3.73,
+      "intensity": 4.18,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "INFUSÃO",
+      "floor": "terreo",
+      "x": 29.58,
+      "z": 1.945,
+      "y": 3.73,
+      "intensity": 4.48,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "RECEPÇÃO / ESPERA",
+      "floor": "terreo",
+      "x": 16.075,
+      "z": 6.375,
+      "y": 3.73,
+      "intensity": 4.43,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "ESPERA SUL",
+      "floor": "terreo",
+      "x": 16.075,
+      "z": 2.125,
+      "y": 3.73,
+      "intensity": 4.71,
+      "distance": 4.69,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "ESPERA NORTE",
+      "floor": "terreo",
+      "x": 19.55,
+      "z": 7.425,
+      "y": 3.73,
+      "intensity": 4.28,
+      "distance": 4.62,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "CONSULT. PEDIATRIA 01",
+      "floor": "pav2",
+      "x": 16.375,
+      "z": 7.93,
+      "y": 7.41,
+      "intensity": 5.09,
+      "distance": 5.24,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "CONSULT. PEDIATRIA 02",
+      "floor": "pav2",
+      "x": 20.005,
+      "z": 7.93,
+      "y": 7.41,
+      "intensity": 5.01,
+      "distance": 5.24,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "CONSULT. INDIF. 06",
+      "floor": "pav2",
+      "x": 23.505,
+      "z": 7.95,
+      "y": 7.41,
+      "intensity": 5.01,
+      "distance": 5.18,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "CONSULT. PEDIATRIA 03",
+      "floor": "pav2",
+      "x": 16.175,
+      "z": 2.12,
+      "y": 7.41,
+      "intensity": 5.0,
+      "distance": 5.38,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "I.S. FEM / FRALDÁRIO",
+      "floor": "pav2",
+      "x": 15.55,
+      "z": 5.055,
+      "y": 7.41,
+      "intensity": 4.29,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "I.S. MASC.",
+      "floor": "pav2",
+      "x": 17.205,
+      "z": 5.055,
+      "y": 7.41,
+      "intensity": 4.19,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "ESPERA",
+      "floor": "pav2",
+      "x": 22.9,
+      "z": 4.425,
+      "y": 7.41,
+      "intensity": 4.68,
+      "distance": 5.04,
+      "color": "#fff4e8"
+    },
+    {
+      "name": "ESPAÇO KIDS",
+      "floor": "pav2",
+      "x": 23.75,
+      "z": 1.6,
+      "y": 7.41,
+      "intensity": 4.27,
+      "distance": 4.0,
+      "color": "#fff4e8"
+    }
+  ],
   "wall_margin": 0.15,
-  "door_clear": 1.0
+  "door_clear": 1.0,
+  "credits": [
+    {
+      "item": "Modelos de móveis",
+      "license": "originais desta amostra",
+      "source": "modelados no Blender 4.2 com proporções reais"
+    },
+    {
+      "item": "Wood051, WoodFloor051, Planks012, Tiles107, Tiles099, Metal032",
+      "license": "CC0 1.0",
+      "source": "https://ambientcg.com",
+      "author": "ambientCG"
+    },
+    {
+      "item": "Tecido, couro e quadros",
+      "license": "CC0 (gerados para esta amostra)",
+      "source": "texturas procedurais próprias"
+    }
+  ]
 }
