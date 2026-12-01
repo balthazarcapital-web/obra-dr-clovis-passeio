@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Obra Dr. Clóvis — amostra de passeio interno</title>
+  <!-- visual-v8-blender -->
+  <!-- visual-v8b-paineis -->
+  <!-- visual-v8c-celular -->
+  <!-- visual-v8d-camera -->
+  <!-- visual-passeio-a1: amostra de passeio interno em 1ª pessoa (link separado do protótipo) -->
+  <!-- visual-v8g-mouse: esquerdo gira no ponto clicado, meio/direito arrastam, roda zoom no cursor -->
+  <!-- visual-v8f-livre: WASD/setas, giro em volta do ponto clicado, zoom no cursor; araucárias do projeto (implantação) -->
+  <!-- visual-v8f-mapa: arrastar move como mapa (1 dedo / botão esquerdo), girar com 2 dedos / botão direito; araucárias provisórias removidas -->
+  <!-- visual-v8e-etapas: planta conferida (v8b, modelo espelhado para bater com a planta) + etapas 4.0–9.0 sem data -->
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+  <style>
+    :root {
+      --bg: #0f1419; --panel: #161d25f2; --line: #2a3542; --text: #e8eef4;
+      --muted: #9aa8b6; --done: #3dba7a; --todo: #7a8b9c; --today: #f0b429; --accent: #4ea3d9;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+    #c { display: block; width: 100%; height: 100%; }
+    .top { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; gap: 16px; pointer-events: none; }
+    .card { pointer-events: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; backdrop-filter: blur(8px); box-shadow: 0 8px 28px #0006; }
+    .title { font-size: 15px; font-weight: 700; letter-spacing: .02em; }
+    .sub { font-size: 12px; color: var(--muted); margin-top: 4px; max-width: 520px; line-height: 1.4; }
+    .legend { display: flex; gap: 12px; font-size: 12px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
+    .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 6px; vertical-align: -1px; }
+    .info { min-width: 240px; max-width: 300px; }
+    .info h2 { margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+    .etapa { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .datas { font-size: 12px; color: var(--muted); }
+    .lista { margin: 10px 0 0; padding: 0; list-style: none; font-size: 12px; line-height: 1.55; }
+    .lista .ok { color: var(--done); }
+    .lista .no { color: var(--todo); }
+    .bottom { position: absolute; left: 16px; right: 16px; bottom: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px 16px; box-shadow: 0 8px 28px #0006; }
+    .bar-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 12px; }
+    .bar-head strong { font-size: 13px; }
+    .bar-head span { font-size: 12px; color: var(--muted); }
+    input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; height: 22px; }
+    .ticks { position: relative; height: 28px; margin-top: 2px; }
+    .tick { position: absolute; transform: translateX(-50%); text-align: center; font-size: 10px; color: var(--muted); white-space: nowrap; }
+    .tick .dot { width: 6px; height: 6px; border-radius: 50%; background: #5a6b7c; margin: 0 auto 3px; }
+    .tick.now .dot { background: var(--today); }
+    .tick.now { color: var(--today); font-weight: 700; }
+    /* visual-v8e-etapas */
+    .tlwrap { position: relative; }
+    .tlwrap .semdata { position: absolute; top: 2px; bottom: 2px; border-left: 2px dashed #8fa3b6; background: repeating-linear-gradient(135deg, #8fa3b622 0 6px, transparent 6px 12px); border-radius: 0 6px 6px 0; pointer-events: none; }
+    .tick.nd { color: #b9c7d4; font-style: italic; }
+    .tick.nd .dot { background: #8fa3b6; border-radius: 1px; }
+    .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    button { background: #22303c; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 12px; cursor: pointer; }
+    button:hover { border-color: var(--accent); }
+    button.hoje { background: #3a2e12; border-color: #8a6a1f; color: var(--today); }
+    button.on { background: #1a3a4e; border-color: var(--accent); color: #cfe8f6; }
+    .hint { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+    @media (max-width: 700px) { .top { flex-direction: column; } .info { max-width: none; } }
+      #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; background: radial-gradient(#1b2530, #0f1419); z-index: 5; transition: opacity .6s; }
+    #loading .bar { width: 260px; height: 6px; border-radius: 3px; background: #2a3542; overflow: hidden; }
+    #loading .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+    #loading span { font-size: 13px; color: var(--muted); }
+    #fade { position: absolute; inset: 0; background: #0b0f13; opacity: 0; pointer-events: none; z-index: 3; }
+    button.centro { background: #1d2f45; border-color: #3f6d99; color: #d6e9fb; }
+    button.tour { background: #143a2c; border-color: #2f7a57; color: #bff0d6; }
+    button.tour.on { background: #2f7a57; color: #fff; }
+    body.touring .top, body.touring .hint { opacity: .25; transition: opacity .4s; }
+    .top { align-items: flex-start; }
+    .card { position: relative; }
+    .mini { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; padding: 0; line-height: 20px; font-size: 15px; font-weight: 700; border-radius: 6px; }
+    .card .title, .info h2, .bar-head { padding-right: 30px; }
+    .card.min .sub, .card.min .legend { display: none; }
+    .info.min .datas, .info.min .lista { display: none; }
+    .info.min .etapa { font-size: 14px; margin: 0; }
+    .bottom.min .ticks, .bottom.min .hint { display: none; }
+    .bottom.min .actions { margin-top: 4px; }
+    #btnUI { position: absolute; right: 16px; bottom: 16px; z-index: 4; display: none; background: var(--panel); padding: 8px 14px; font-size: 13px; }
+    body.semui .top, body.semui .bottom { display: none; }
+    body.semui #btnUI { display: block; }
+    /* visual-v8c-celular */
+    @media (max-width: 700px) {
+      .bottom { left: 8px; right: 8px; bottom: 8px; padding: 8px 10px 9px; border-radius: 12px; }
+      .bar-head { margin-bottom: 2px; }
+      .bar-head strong { font-size: 12px; }
+      .bar-head strong { white-space: nowrap; }
+      .bar-head span { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+      .ticks, .hint { display: none; }
+      .actions { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 6px; margin-top: 6px; padding-bottom: 2px; }
+      .actions::-webkit-scrollbar { display: none; }
+      .actions button { flex: 0 0 auto; padding: 5px 9px; font-size: 11px; white-space: nowrap; }
+      .bottom.min .actions { display: none; }
+      .bottom .mini { top: 6px; right: 6px; }
+    }
+
+    button.walk { background: #143a2c; border-color: #2f7a57; color: #bff0d6; font-weight: 700; }
+    button.walk.on { background: #2f7a57; color: #fff; }
+    #hudAmbiente {
+      position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+      z-index: 4; pointer-events: none;
+      background: #161d25f2; border: 1px solid #2a3542; border-radius: 12px;
+      padding: 10px 18px; text-align: center; box-shadow: 0 8px 28px #0006;
+      min-width: 220px; max-width: min(520px, 86vw);
+    }
+    #hudAmbiente .pav { font-size: 11px; color: #9aa8b6; text-transform: uppercase; letter-spacing: .08em; }
+    #hudAmbiente .nome { font-size: 18px; font-weight: 700; margin-top: 2px; }
+    #hudAmbiente .dica { font-size: 11px; color: #9aa8b6; margin-top: 4px; line-height: 1.35; }
+    body:not(.walking) #hudAmbiente, body:not(.walking) #padAndar { display: none; }
+    #padAndar {
+      position: absolute; left: 16px; bottom: 150px; z-index: 4;
+      display: grid; grid-template-columns: 52px 52px 52px; gap: 6px;
+    }
+    #padAndar button {
+      width: 52px; height: 52px; border-radius: 12px; font-size: 20px;
+      background: #161d25e6; touch-action: none; user-select: none;
+    }
+    #padAndar .vazio { visibility: hidden; }
+    body.walking #padAndar { display: grid; }
+    @media (min-width: 701px) { body.walking #padAndar { display: none; } }
+    body.walking .bottom { opacity: .92; }
+    body.walking .hint, body.walking .ticks { display: none; }
+    body.walking .bottom { padding-bottom: 10px; }
+    body.walking #cardEtapa { display: none; }
+
+    #mira {
+      position: absolute; left: 50%; top: 50%; width: 10px; height: 10px;
+      margin: -5px 0 0 -5px; border: 2px solid #e8eef4cc; border-radius: 50%;
+      pointer-events: none; z-index: 3; box-shadow: 0 0 0 1px #0006;
+    }
+    body:not(.walking) #mira { display: none; }
+  </style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div id="fade"></div>
+  <div id="loading"><div class="title">Obra Dr. Clóvis — passeio interno</div><div class="bar"><i id="loadBar"></i></div><span id="loadTxt">Carregando modelo 3D…</span></div>
+  <div id="hudAmbiente"><div class="pav" id="hudPav">Térreo</div><div class="nome" id="hudNome">—</div><div class="dica" id="hudDica">Clique na imagem para olhar em volta · W A S D anda</div></div>
+  <div id="mira"></div>
+  <div id="padAndar">
+    <span class="vazio"></span><button type="button" data-k="w" aria-label="Andar para frente">↑</button><span class="vazio"></span>
+    <button type="button" data-k="a" aria-label="Andar para a esquerda">←</button>
+    <button type="button" data-k="s" aria-label="Andar para trás">↓</button>
+    <button type="button" data-k="d" aria-label="Andar para a direita">→</button>
+  </div>
+  <div class="top">
+    <div class="card" id="cardInfo">
+      <button type="button" class="mini" data-min="cardInfo" title="Minimizar">–</button>
+      <div class="title">Obra Dr. Clóvis — amostra de passeio interno</div>
+      <div class="sub">Amostra em primeira pessoa, em link separado do protótipo publicado. Câmera na altura dos olhos (1,65 m). Não há móveis: o projeto que temos ainda não traz o layout de interiores. Use o botão Passeio interno e escolha o pavimento.</div>
+      <div class="legend">
+        <span><i class="sw" style="background:#3dba7a"></i>Já feito</span>
+        <span><i class="sw" style="background:#7a8b9c;opacity:.45"></i>Ainda falta</span>
+        <span><i class="sw" style="background:#4a4f56"></i>Vaga normal</span>
+        <span><i class="sw" style="background:#2c6aa0"></i>PCD</span>
+        <span><i class="sw" style="background:#8a6a2a"></i>Idoso</span>
+        <span><i class="sw" style="background:#7ec8ff"></i>Elevador</span>
+      </div>
+    </div>
+    <div class="card info" id="cardEtapa">
+      <button type="button" class="mini" data-min="cardEtapa" title="Minimizar">–</button>
+      <h2>Etapa nesta data</h2>
+      <div class="etapa" id="etapaNome">—</div>
+      <div class="datas" id="etapaDatas">—</div>
+      <ul class="lista" id="lista"></ul>
+    </div>
+  </div>
+  <div class="bottom" id="cardTempo">
+    <button type="button" class="mini" data-min="cardTempo" title="Minimizar">–</button>
+    <div class="bar-head">
+      <strong>Linha do tempo da obra</strong>
+      <span id="dataLabel">—</span>
+    </div>
+    <div class="tlwrap"><input type="range" id="slider" min="0" max="1000" value="0" /><div class="semdata" id="semData"></div></div>
+    <div class="ticks" id="ticks"></div>
+    <div class="actions">
+      <button type="button" class="centro" id="btnCentro" title="Volta a vista para o centro">⟲ Recentralizar</button>
+      <button type="button" id="btnInicio">Obra desmontada</button>
+      <button type="button" class="hoje" id="btnHoje">Hoje (posição prevista)</button>
+      <button type="button" id="btnFim">Obra montada</button>
+      <button type="button" id="btnSS2">Ver vagas do subsolo 2</button>
+      <button type="button" id="btnSS1">Ver vagas do subsolo 1</button>
+      <button type="button" id="btnTerreo">Ver térreo</button>
+      <button type="button" id="btnPav2">Ver 2º pavimento</button>
+      <button type="button" id="btnRampa">Ver rampa de acesso</button>
+      <button type="button" class="walk" id="btnWalk">Passeio interno</button>
+      <button type="button" id="btnWSS2">Andar no subsolo 2</button>
+      <button type="button" id="btnWSS1">Andar no subsolo 1</button>
+      <button type="button" id="btnWTerreo">Andar no térreo</button>
+      <button type="button" id="btnWPav2">Andar no 2º pavimento</button>
+      <button type="button" class="tour" id="btnTour">▶ Passeio pela obra</button>
+      <button type="button" id="btnRotulos">Esconder nomes</button>
+      <button type="button" id="btnSemUI">Esconder painéis</button>
+    </div>
+    <div class="hint">No passeio interno: no computador, clique para olhar em volta (Esc solta o mouse) e use W A S D ou as setas para andar (Shift corre). No celular, arraste com um dedo para olhar e use os botões para andar. Os nomes dos ambientes aparecem no alto e nas etiquetas. Arraste a barra para montar ou desmontar. No computador: botão esquerdo gira em volta do ponto clicado, botão do meio ou direito arrasta, a roda aproxima onde está o cursor. No celular: um dedo anda, dois dedos giram e aproximam; W A S D ou as setas andam (Shift corre, Q e E descem e sobem); o giro é sempre em volta do ponto onde você clicou ou tocou; dois toques num ponto aproximam dele e ⟲ Recentralizar volta a vista. Os botões abrem o pavimento pronto (cronograma previsto), escondem as lajes de cima e mostram vagas, ambientes internos ou a rampa de entrada do subsolo. Volume aproximado a partir das plantas e cronograma previsto, não um modelo de engenharia. Não publicado no Dash.</div>
+  </div>
+  <button type="button" id="btnUI">Mostrar painéis</button>
+    <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+    import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+    import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+    if (!CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function(x,y,w,h,r) {
+        r = Math.min(r, w/2, h/2);
+        this.moveTo(x+r,y); this.arcTo(x+w,y,x+w,y+h,r); this.arcTo(x+w,y+h,x,y+h,r);
+        this.arcTo(x,y+h,x,y,r); this.arcTo(x,y,x+w,y,r); this.closePath();
+      };
+    }
+    const MODEL_URL = 'modelo/obra-dr-clovis.glb?v=passeio-a1';   // versão no nome evita o navegador usar o modelo antigo guardado
+    const SKY_URL = 'modelo/ceu_1k.hdr';
+    const DRACO_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/';
+    const params = new URLSearchParams(location.search);
+    const USE_AO = params.get('ao') !== '0';
+
+    const INICIO = new Date(2026, 8, 8);
+    const FIM = new Date(2027, 11, 31);
+    function parseISO(s) { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
+    // 'Hoje' = data real no fuso de São Paulo
+    const HOJE = parseISO(new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()));
+    // visual-v8e-etapas: parte datada (cronograma 18/10/2026, etapas 1–16) em t 0..TD; depois, separadas,
+    // as etapas 4.0 a 9.0 do orçamento em posições sequenciais, SEM data ('datas a definir').
+    const TD = 0.70, TS0 = 0.73, TSD = 0.045;
+    const SLOT = (k) => TS0 + k * TSD;
+    function dateToT(date) { return TD * Math.min(1, Math.max(0, (date.getTime()-INICIO.getTime())/(FIM.getTime()-INICIO.getTime()))); }
+    function tToDate(t) { return new Date(INICIO.getTime() + Math.min(1, t / TD)*(FIM.getTime()-INICIO.getTime())); }
+    function fmt(s) { const [y,m,d]=s.split('-'); return `${d}/${m}/${y}`; }
+    function fmtDate(d) { return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'}); }
+    const T = (s) => dateToT(parseISO(s));
+
+    const ETAPAS = [
+      { nome: 'Visita e início no terreno', ini: '2026-09-08', fim: '2026-09-08' },
+      { nome: 'Retirada de material pré-demolição', ini: '2026-09-09', fim: '2026-09-13' },
+      { nome: 'Demolição', ini: '2026-09-14', fim: '2026-09-18' },
+      { nome: 'Topografia', ini: '2026-09-17', fim: '2026-09-18' },
+      { nome: 'Rachão 50 cm', ini: '2026-09-16', fim: '2026-09-21' },
+      { nome: 'Fase A — contenção', ini: '2026-10-01', fim: '2026-10-16' },
+      { nome: 'Escavação e bota-fora', ini: '2026-10-19', fim: '2026-10-26' },
+      { nome: 'Fase B — 1ª linha de tirantes', ini: '2026-10-14', fim: '2026-11-02' },
+      { nome: 'Escavação', ini: '2026-11-03', fim: '2026-11-09' },
+      { nome: 'Fase B — 2ª linha de tirantes', ini: '2026-11-10', fim: '2026-11-27' },
+      { nome: 'Escavação', ini: '2026-11-30', fim: '2026-12-04' },
+      { nome: 'Fase C — 3ª linha de tirantes', ini: '2026-12-07', fim: '2026-12-21' },
+      { nome: 'Escavação final', ini: '2026-12-21', fim: '2027-01-04' },
+      { nome: 'Fundações', ini: '2027-01-05', fim: '2027-01-12' },
+      { nome: 'Blocos e baldrame', ini: '2027-01-13', fim: '2027-01-20' },
+      { nome: 'Estrutura (subsolos, térreo e 2º pavimento)', ini: '2027-02-01', fim: '2027-12-31' },
+      { nome: '4.0 Alvenarias e revestimentos', slot: 0 },
+      { nome: '5.0 Impermeabilização e cobertura', slot: 1 },
+      { nome: '6.0 Pavimentações', slot: 2 },
+      { nome: '7.0 Esquadrias', slot: 3 },
+      { nome: '8.0 Instalações', slot: 4 },
+      { nome: '9.0 Serviços complementares', slot: 5 }
+    ];
+    const etT = (e) => e.slot != null ? SLOT(e.slot) : T(e.ini);
+    const etDatas = (e) => e.slot != null ? 'datas a definir (sem data no cronograma; ordem do orçamento)' : `${fmt(e.ini)} a ${fmt(e.fim)}`;
+    // Estrutura = bloco único (01/02/2027–31/12/2027); os pavimentos sobem em ordem dentro dele, sem data própria
+    const EST = (k) => T('2027-02-01') + (T('2027-12-31') - T('2027-02-01')) * k / 4;
+    // Chaves de etapa gravadas no GLB (extras.ap / extras.until)
+    const A = {
+      zero: 0, demol: T('2026-09-18'),
+      rachao: T('2026-09-16'), faseA: T('2026-10-01'), escava1: T('2026-10-19'),
+      faseB1: T('2026-10-14'), escava2: T('2026-11-03'), faseB2: T('2026-11-10'),
+      escava3: T('2026-11-30'), faseC: T('2026-12-07'), escavaF: T('2026-12-21'),
+      fund: T('2027-01-05'), blocos: T('2027-01-13'),
+      ss2: EST(0), ss1: EST(1), terreo: EST(2), pav2: EST(3), caixa: EST(3),
+      alv: SLOT(0), imp: SLOT(1), pav: SLOT(2), esq: SLOT(3), inst: SLOT(4), comp: SLOT(5), acab: SLOT(5)
+    };
+    const Y = { ss2: -3.72, ss1: -1.12, terreo: 1.48, pav2: 5.16, caixa: 8.31, topo: 11.16 };
+    const L = 32.75, W = 17.28;
+
+    // Isolamento por pavimento: camadas escondidas em cada vista (cada vista mostra só o próprio andar)
+    const CUT = {
+      obra: new Set(),
+      ss2: new Set(['ss1', 'ss1slab', 'terreo', 'terreoTeto', 'pav2', 'pav2Teto', 'caixa', 'fundacao', 'ss2slab', 'entorno']),
+      ss1: new Set(['ss2', 'ss1slab', 'terreo', 'terreoTeto', 'pav2', 'pav2Teto', 'caixa', 'fundacao', 'entorno']),
+      terreo: new Set(['ss2', 'ss1', 'rampa', 'ss2slab', 'ss1slab', 'pav2', 'pav2Teto', 'caixa', 'fundacao', 'terreoTeto', 'entorno']),
+      pav2: new Set(['ss2', 'ss1', 'rampa', 'ss2slab', 'ss1slab', 'caixa', 'pav2Teto', 'fundacao', 'entorno']),
+      rampa: new Set(['pav2', 'pav2Teto', 'caixa', 'fundacao', 'terreoTeto', 'entorno'])
+    };
+    let viewMode = 'obra';
+    let camFly = null;
+
+    const canvas = document.getElementById('c');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.95;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xb9cfe0);
+    scene.fog = new THREE.Fog(0xc9d6e0, 110, 260);
+
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.08, 600);
+    camera.position.set(-24, 16, -32);
+    const controls = new OrbitControls(camera, canvas);
+    controls.target.set(14, 1.8, -8);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI * 0.49;
+    // visual-v8d-camera: câmera solta (arrastar para os lados, zoom perto, duplo toque centraliza)
+    controls.minDistance = 0.6;
+    controls.maxDistance = 170;
+    controls.zoomToCursor = true;
+    controls.screenSpacePanning = false;   // visual-v8f-mapa: arrastar desliza pelo chão, como num mapa
+    controls.panSpeed = 1.1;
+    controls.zoomSpeed = 1.15;
+    controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
+    controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.PAN, RIGHT: THREE.MOUSE.PAN };   // visual-v8g-mouse: como SketchUp/Revit
+    // setas e WASD são tratadas por andaTeclado (visual-v8f-livre)
+    controls.keyPanSpeed = 14;
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    const LIM = { x0: -70, x1: 95, y0: -8, y1: 30, z0: -75, z1: 60 };
+    function limitaAlvo() {
+      const t = controls.target;
+      const cx = Math.min(LIM.x1, Math.max(LIM.x0, t.x)) - t.x;
+      const cy = Math.min(LIM.y1, Math.max(LIM.y0, t.y)) - t.y;
+      const cz = Math.min(LIM.z1, Math.max(LIM.z0, t.z)) - t.z;
+      if (cx || cy || cz) { t.x += cx; t.y += cy; t.z += cz; camera.position.x += cx; camera.position.y += cy; camera.position.z += cz; }
+    }
+
+    // Luz: céu HDRI (Poly Haven, CC0) + sol com sombra suave (mesma direção do render do Blender)
+    const SUN_DIR = new THREE.Vector3(-0.74, 0.59, -0.33).normalize();
+    const hemi = new THREE.HemisphereLight(0xe4eef6, 0x7a6a55, 0.35);
+    scene.add(hemi);
+    const sun = new THREE.DirectionalLight(0xfff0dc, 2.6);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.camera.near = 5;
+    sun.shadow.camera.far = 200;
+    sun.shadow.camera.left = sun.shadow.camera.bottom = -48;
+    sun.shadow.camera.right = sun.shadow.camera.top = 48;
+    sun.shadow.bias = -0.0002;
+    sun.shadow.normalBias = 0.03;
+    sun.shadow.radius = 3;
+    const SUN_TGT = new THREE.Vector3(14, 0, -8);
+    sun.position.copy(SUN_TGT).addScaledVector(SUN_DIR, 90);
+    sun.target.position.copy(SUN_TGT);
+    scene.add(sun, sun.target);
+
+    // Pós-processamento: oclusão de ambiente (GTAO) para cantos e encontros mais realistas
+    let composer = null, gtao = null;
+    function setupComposer() {
+      if (!USE_AO) return;
+      try {
+        composer = new EffectComposer(renderer);
+        composer.addPass(new RenderPass(scene, camera));
+        gtao = new GTAOPass(scene, camera, innerWidth, innerHeight);
+        gtao.output = GTAOPass.OUTPUT.Default;
+        gtao.blendIntensity = 0.85;
+        gtao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.5, thickness: 1.5, scale: 1.0, samples: 12 });
+        gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+        composer.addPass(gtao);
+        composer.addPass(new OutputPass());
+      } catch (e) { console.warn('AO desligado', e); composer = null; }
+    }
+
+    // ---- rótulos (sprites) a partir dos marcadores do GLB
+    function labelSprite(text, color, lineH) {
+      const lines = String(text).split('\n');
+      const dark = color === '#1a2228';
+      const fs = 50, lh = 62, pad = 26;
+      const c = document.createElement('canvas');
+      const g0 = c.getContext('2d');
+      g0.font = `700 ${fs}px Segoe UI, system-ui, sans-serif`;
+      const tw = Math.max(...lines.map(l => g0.measureText(l).width));
+      c.width = Math.ceil(tw + pad * 2); c.height = lh * lines.length + pad;
+      const g = c.getContext('2d');
+      g.fillStyle = dark ? 'rgba(248,246,240,0.93)' : 'rgba(12,18,24,0.86)';
+      g.beginPath(); g.roundRect(4, 4, c.width - 8, c.height - 8, 16); g.fill();
+      g.strokeStyle = dark ? 'rgba(40,60,80,0.55)' : color; g.lineWidth = 4; g.stroke();
+      g.fillStyle = color;
+      g.font = `700 ${fs}px Segoe UI, system-ui, sans-serif`;
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      lines.forEach((l, i) => g.fillText(l, c.width / 2, pad / 2 + lh * (i + 0.5)));
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, fog: false, toneMapped: false }));
+      const k = lineH / lh;
+      spr.scale.set(c.width * k, c.height * k, 1);
+      spr.renderOrder = 10;
+      spr.layers.set(1); // desenhado por cima, fora do AO
+      return spr;
+    }
+
+    // ---- carga do modelo
+    const parts = [];
+    const loadBar = document.getElementById('loadBar');
+    const loadTxt = document.getElementById('loadTxt');
+    const manager = new THREE.LoadingManager();
+    const draco = new DRACOLoader(manager).setDecoderPath(DRACO_URL);
+    const gltfLoader = new GLTFLoader(manager).setDRACOLoader(draco);
+    let envMap = null;
+    const t0Load = performance.now();
+
+    function prepMaterial(m) {
+      const n = m.name || '';
+      if (m.map) { m.map.anisotropy = 8; }
+      if (m.normalMap) m.normalMap.anisotropy = 4;
+      m.envMapIntensity = 0.85;
+      if (n.startsWith('vidro_guarda')) {
+        Object.assign(m, { transparent: true, opacity: 0.22, roughness: 0.04, metalness: 0.15, depthWrite: false, envMapIntensity: 1.6 });
+      } else if (n.startsWith('vidro_escuro')) {
+        Object.assign(m, { roughness: 0.06, metalness: 0.4, envMapIntensity: 1.5 });
+      } else if (n.startsWith('vidro')) {
+        Object.assign(m, { transparent: true, opacity: 0.42, roughness: 0.03, metalness: 0.2, depthWrite: false, envMapIntensity: 1.8 });
+      } else if (n.startsWith('luminaria')) {
+        m.emissiveIntensity = 2.0;
+      } else if (/inox|aluminio|metal|acm_grafite|carro/.test(n)) {
+        m.envMapIntensity = 1.3;
+      }
+      m.side = THREE.FrontSide;
+    }
+
+    function registerPart(obj) {
+      const u = obj.userData;
+      const meshes = [];
+      obj.traverse(o => { if (o.isMesh) meshes.push(o); });
+      const mats = [];
+      for (const me of meshes) {
+        me.material = Array.isArray(me.material) ? me.material.map(x => x.clone()) : me.material.clone();
+        const arr = Array.isArray(me.material) ? me.material : [me.material];
+        for (const m of arr) {
+          prepMaterial(m);
+          mats.push({ m, op: m.opacity, tr: m.transparent, dw: m.depthWrite, em: m.emissive ? m.emissive.clone() : null });
+        }
+        const glass = arr.every(m => (m.name || '').startsWith('vidro') && m.transparent);
+        me.castShadow = !glass && !['luminaria'].some(s => arr[0].name.startsWith(s));
+        me.receiveShadow = true;
+      }
+      obj.userData = {
+        ...u, rest: obj.position.clone(),
+        explode: new THREE.Vector3(u.ex || 0, u.ey || 0, u.ez || 0),
+        appear: A[u.ap] ?? 0, until: u.until ? A[u.until] : null,
+        only: u.only ? u.only.split(',') : null,
+        isLabel: u.kind === 'label', meshes, mats, ghost: null
+      };
+      parts.push(obj);
+    }
+
+    function loadSky() {
+      return new Promise((res) => {
+        new RGBELoader(manager).load(SKY_URL, (hdr) => {
+          hdr.mapping = THREE.EquirectangularReflectionMapping;
+          const pm = new THREE.PMREMGenerator(renderer);
+          envMap = pm.fromEquirectangular(hdr).texture;
+          scene.environment = envMap;
+          scene.background = hdr;
+          scene.backgroundIntensity = 0.9;
+          pm.dispose();
+          res();
+        }, undefined, () => res());
+      });
+    }
+    function loadModel() {
+      return new Promise((res, rej) => {
+        gltfLoader.load(MODEL_URL, (gltf) => {
+          const root = gltf.scene;
+          scene.add(root);
+          const toReg = [];
+          root.traverse(o => { if (o.userData && o.userData.layer) toReg.push(o); });
+          for (const o of toReg) {
+            if (o.userData.kind === 'label') {
+              const s = labelSprite(o.userData.label, o.userData.color || '#e8edf2', (o.userData.color === '#1a2228') ? 0.42 : Math.min(0.5, o.userData.sy || 0.5));
+              o.add(s);
+            }
+            registerPart(o);
+          }
+          res(gltf);
+        }, (ev) => {
+          if (ev.total) {
+            const p = ev.loaded / ev.total;
+            loadBar.style.width = (p * 100).toFixed(0) + '%';
+            loadTxt.textContent = `Carregando modelo 3D… ${(p * 100).toFixed(0)}%`;
+          }
+        }, rej);
+      });
+    }
+
+    // ---- UI da linha do tempo
+    const ticksEl = document.getElementById('ticks');
+    for (const m of [
+      { t: 0, label: 'Set/26' },
+      { t: dateToT(HOJE), label: 'Hoje', now: true },
+      { t: T('2027-02-01'), label: 'Estrutura' },
+      { t: TD, label: 'Dez/27' },
+      { t: (TS0 + 1) / 2, label: 'Etapas 4.0–9.0 · datas a definir', nd: true }
+    ]) {
+      const el = document.createElement('div');
+      el.className = 'tick' + (m.now ? ' now' : '') + (m.nd ? ' nd' : '');
+      el.style.left = (m.t * 100) + '%';
+      el.innerHTML = `<div class="dot"></div>${m.label}`;
+      ticksEl.appendChild(el);
+    }
+    const slider = document.getElementById('slider');
+    { const sd = document.getElementById('semData'); sd.style.left = `calc(${(TD * 100).toFixed(1)}% + 6px)`; sd.style.right = '0'; sd.title = 'Etapas 4.0 a 9.0 do orçamento: datas a definir'; }
+    const etapaNome = document.getElementById('etapaNome');
+    const etapaDatas = document.getElementById('etapaDatas');
+    const lista = document.getElementById('lista');
+    const dataLabel = document.getElementById('dataLabel');
+    const btnTour = document.getElementById('btnTour');
+    const fadeEl = document.getElementById('fade');
+    const viewBtns = {
+      obra: document.getElementById('btnFim'),
+      ss2: document.getElementById('btnSS2'),
+      ss1: document.getElementById('btnSS1'),
+      terreo: document.getElementById('btnTerreo'),
+      pav2: document.getElementById('btnPav2'),
+      rampa: document.getElementById('btnRampa')
+    };
+    function markView() {
+      for (const [k, b] of Object.entries(viewBtns)) b.classList.toggle('on', !tour && viewMode === k);
+      btnTour.classList.toggle('on', !!tour);
+      btnTour.textContent = tour ? '■ Parar passeio' : '▶ Passeio pela obra';
+      document.body.classList.toggle('touring', !!tour);
+    }
+    function etapaEm(t) {
+      let cur = ETAPAS[0];
+      for (const e of ETAPAS) if (t + 0.0005 >= etT(e)) cur = e;
+      return cur;
+    }
+    function setGhost(p, on, k) {
+      const u = p.userData;
+      if (on) {
+        for (const r of u.mats) {
+          r.m.transparent = true;
+          r.m.opacity = (0.07 + (1 - k) * 0.09) * Math.min(1, r.op + 0.3);
+          r.m.depthWrite = false;
+          if (r.m.emissive) r.m.emissive.setHex(0x2a4a62);
+        }
+        if (u.ghost !== true) for (const me of u.meshes) me.castShadow = false;
+        u.ghost = true;
+      } else if (u.ghost !== false) {
+        for (const r of u.mats) {
+          r.m.transparent = r.tr; r.m.opacity = r.op; r.m.depthWrite = r.dw;
+          if (r.m.emissive && r.em) r.m.emissive.copy(r.em);
+          r.m.needsUpdate = true;
+        }
+        for (const me of u.meshes) {
+          const arr = Array.isArray(me.material) ? me.material : [me.material];
+          me.castShadow = !arr.every(m => (m.name || '').startsWith('vidro') && m.transparent) && !arr[0].name.startsWith('luminaria');
+        }
+        u.ghost = false;
+      }
+    }
+    function apply(t) {
+      const hidden = (walk && WALK_CUT[walk.floor]) ? WALK_CUT[walk.floor] : (CUT[viewMode] || CUT.obra);
+      for (const p of parts) {
+        const u = p.userData;
+        const a = u.appear;
+        if (u.until != null && t >= u.until - 0.0005) { p.visible = false; continue; }
+        if (u.isLabel && (tour || !rotulosOn)) { p.visible = false; continue; }
+        const janela = 0.055;
+        let k = 0;
+        if (t < a) k = (t <= a - janela) ? 1 : (a - t) / janela;
+        k = k * k * (3 - 2 * k);
+        p.position.copy(u.rest).addScaledVector(u.explode, k * 0.42);
+        if (hidden.has(u.layer)) { p.visible = false; continue; }
+        if (u.only && !u.only.includes(viewMode)) { p.visible = false; continue; }
+        if (t >= a - 0.0005) { p.visible = true; if (!u.isLabel) setGhost(p, false); }
+        else if (u.preview === 'ghost') {
+          p.visible = true;
+          if (u.isLabel) p.visible = false; else setGhost(p, true, k);
+        } else p.visible = false;
+      }
+      const date = tToDate(t);
+      const etapa = etapaEm(t);
+      const dateTxt = (t > TD + 0.004) ? `Depois de 31/12/2027 · ${etapa.nome} · datas a definir`
+        : fmtDate(date) + (Math.abs(t - dateToT(HOJE)) < 0.008 ? '  ·  posição prevista para hoje' : '');
+      if (dataLabel.textContent !== dateTxt || etapaNome.textContent !== etapa.nome) {
+        etapaNome.textContent = etapa.nome;
+        etapaDatas.textContent = etDatas(etapa);
+        dataLabel.textContent = dateTxt;
+        const feitos = ETAPAS.filter(e => t + 0.0005 >= etT(e));
+        const faltam = ETAPAS.filter(e => t + 0.0005 < etT(e));
+        lista.innerHTML = feitos.slice(-3).map(e => `<li class="ok">✓ ${e.nome}</li>`).join('') +
+          faltam.slice(0, 3).map(e => `<li class="no">○ ${e.nome}</li>`).join('');
+      }
+    }
+
+    // visual-v8e-etapas: o GLB v8b segue a planta (norte para cima com x para a direita), por isso z_three = -z_planta.
+    const VIEWS = {
+      obra:   { pos: new THREE.Vector3(-24, 18, -31), tgt: new THREE.Vector3(13, 2.2, -8), t: 1 },
+      ss2:    { pos: new THREE.Vector3(14, 27, 15),   tgt: new THREE.Vector3(16.4, Y.ss2 + 0.3, -9.0), t: 1 },
+      ss1:    { pos: new THREE.Vector3(13, 27, 15),   tgt: new THREE.Vector3(15.5, Y.ss1 + 0.3, -9.0), t: 1 },
+      terreo: { pos: new THREE.Vector3(11.0, 42, 12), tgt: new THREE.Vector3(11.5, 2.0, -9.0), t: 1 },
+      pav2:   { pos: new THREE.Vector3(22.0, 34, 7), tgt: new THREE.Vector3(22.0, Y.pav2 + 0.3, -8.0), t: 1 },
+      rampa:  { pos: new THREE.Vector3(-18, 6.5, -7.3), tgt: new THREE.Vector3(4.0, -0.7, -7.3), t: 1 }
+    };
+
+    // ---- Passeio pela obra (coordenadas da planta, z invertido em P()): rua → acesso (2 lances) → portão do SS1 →
+    //      corredor do SS1 → rampa interna (desce para oeste) → SS2 → vista aérea
+    const P = (a) => [a[0], a[1], -a[2], a[3], a[4], -a[5]];
+    const TOUR_A = [
+      [-21, 4.5, -40,   0, 2.6, 4],
+      [-21, 2.4, -12,   6, 3.0, 6],
+      [-20, 1.9, 2.5,   12, 3.4, 5],
+      [-16, 7.5, 17,    14, 3.4, 8],
+      [-12.5, 3.0, 7.3, 2, -0.4, 7.3],
+      [-8.0, 1.9, 7.3,  3, -0.7, 7.3],
+      [-3.0, 1.0, 7.3,  8, -0.6, 7.3],
+      [4.5, 0.6, 7.3,   12, -0.4, 7.3],
+      [10.0, 0.2, 7.3,  18, -0.4, 8.0],
+      [20.0, 0.1, 7.6,  28, -0.5, 10],
+      [29.5, 0.1, 9.5,  28.5, -0.8, 14.8],
+      [30.0, 0.2, 14.8, 20, -2.4, 14.8],
+      [24.0, -0.4, 14.8, 14, -3.0, 14.8],
+      [17.0, -1.8, 14.8, 8, -2.4, 9.0],
+      [10.0, -2.2, 9.0, 20, -2.6, 3.0]
+    ].map(P);
+    const TOUR_B = [
+      [36, 4.5, 24,  16, 3.5, 8],
+      [40, 15, 34,   16, 2.5, 8],
+      [12, 27, 44,   15, 1.5, 8],
+      [-22, 24, 30,  14, 1.5, 8]
+    ].map(P);
+    function mkCurves(arr) {
+      return {
+        pos: new THREE.CatmullRomCurve3(arr.map(a => new THREE.Vector3(a[0], a[1], a[2])), false, 'centripetal'),
+        tgt: new THREE.CatmullRomCurve3(arr.map(a => new THREE.Vector3(a[3], a[4], a[5])), false, 'centripetal')
+      };
+    }
+    const CA = mkCurves(TOUR_A), CB = mkCurves(TOUR_B);
+    const DUR_A = 34, DUR_FADE = 1.2, DUR_B = 12;
+    const TOUR_TOTAL = DUR_A + DUR_FADE + DUR_B;
+    let tour = null;
+    let rotulosOn = true;
+    // Painéis minimizáveis (lembra a escolha no navegador)
+    const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+    function setMin(id, on) {
+      const el = document.getElementById(id);
+      el.classList.toggle('min', on);
+      const b = el.querySelector('.mini');
+      b.textContent = on ? '+' : '–';
+      b.title = on ? 'Expandir' : 'Minimizar';
+      lsSet('min_' + id, on ? '1' : '0');
+    }
+    for (const b of document.querySelectorAll('.mini')) {
+      const id = b.dataset.min;
+      const saved = lsGet('min_' + id);
+      const celular = window.matchMedia('(max-width: 700px)').matches;
+      setMin(id, saved == null ? (id === 'cardInfo' || (celular && id === 'cardEtapa')) : saved === '1');
+      b.onclick = () => setMin(id, !document.getElementById(id).classList.contains('min'));
+    }
+    const btnRotulos = document.getElementById('btnRotulos');
+    btnRotulos.onclick = () => {
+      rotulosOn = !rotulosOn;
+      btnRotulos.textContent = rotulosOn ? 'Esconder nomes' : 'Mostrar nomes';
+      btnRotulos.classList.toggle('on', !rotulosOn);
+      apply(displayT);
+    };
+    document.getElementById('btnSemUI').onclick = () => document.body.classList.add('semui');
+    document.getElementById('btnUI').onclick = () => document.body.classList.remove('semui');
+    const ease = (x) => x * x * (3 - 2 * x);
+    function tourPose(s) {
+      // s em segundos desde o início
+      let fade = 0;
+      let P, Q;
+      if (s <= DUR_A) {
+        const u = ease(Math.min(1, s / DUR_A)) * 0.15 + (s / DUR_A) * 0.85;
+        P = CA.pos.getPoint(u); Q = CA.tgt.getPoint(u);
+        fade = Math.max(0, (s - (DUR_A - 0.8)) / 0.8);
+      } else if (s <= DUR_A + DUR_FADE) {
+        P = CB.pos.getPoint(0); Q = CB.tgt.getPoint(0);
+        fade = 1 - (s - DUR_A) / DUR_FADE;
+      } else {
+        const u = ease(Math.min(1, (s - DUR_A - DUR_FADE) / DUR_B));
+        P = CB.pos.getPoint(u); Q = CB.tgt.getPoint(u);
+      }
+      return { P, Q, fade: Math.min(1, Math.max(0, fade)) };
+    }
+    function startTour() {
+      viewMode = 'obra';
+      tour = { t0: performance.now(), fixed: null };
+      camFly = null;
+      controls.enabled = false;
+      setTarget(1, true);
+      markView();
+    }
+    function stopTour() {
+      tour = null;
+      controls.enabled = true;
+      fadeEl.style.opacity = 0;
+      apply(displayT);
+      markView();
+    }
+    function updateTour(now) {
+      const s = tour.fixed != null ? tour.fixed : (now - tour.t0) / 1000;
+      const { P, Q, fade } = tourPose(Math.min(s, TOUR_TOTAL));
+      camera.position.copy(P);
+      controls.target.copy(Q);
+      camera.lookAt(Q);
+      fadeEl.style.opacity = fade.toFixed(3);
+      if (tour.fixed == null && s >= TOUR_TOTAL) stopTour();
+    }
+
+    let targetT = dateToT(HOJE);
+    let displayT = targetT;
+    let anim = null;
+    function setTarget(t, snap) {
+      targetT = t;
+      slider.value = Math.round(t * 1000);
+      if (snap) { displayT = t; anim = null; apply(t); }
+      else anim = { from: displayT, to: t, t0: performance.now(), dur: 1400 };
+    }
+    function flyTo(mode) {
+      if (walk) { walk = null; restoreOrbitCamera(); markWalk(); }
+      if (tour) stopTour();
+      viewMode = mode;
+      const v = VIEWS[mode];
+      setTarget(1, true);
+      markView();
+      camFly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: v.pos.clone(), t1: v.tgt.clone(), k: 0 };
+    }
+    window.__qaSnap = (mode) => {
+      if (tour) stopTour();
+      const v = VIEWS[mode];
+      viewMode = mode;
+      setTarget(v.t ?? 1, true);
+      markView();
+      camFly = null;
+      camera.position.copy(v.pos);
+      controls.target.copy(v.tgt);
+      controls.update();
+      renderFrame();
+      return true;
+    };
+    window.__qaCam = (mode, p, q) => {
+      if (tour) stopTour();
+      viewMode = mode; setTarget(1, true); markView(); camFly = null;
+      camera.position.set(...p); controls.target.set(...q); controls.update();
+      renderFrame();
+      return true;
+    };
+    window.__qaCamInfo = () => ({ pos: camera.position.toArray().map(v => +v.toFixed(2)), tgt: controls.target.toArray().map(v => +v.toFixed(2)), dist: +camera.position.distanceTo(controls.target).toFixed(2), fly: !!camFly });
+    window.__qaHoje = () => {
+      if (tour) stopTour();
+      viewMode = 'obra'; markView(); camFly = null;
+      setTarget(dateToT(HOJE), true);
+      camera.position.copy(VIEWS.obra.pos); controls.target.copy(VIEWS.obra.tgt); controls.update();
+      renderFrame();
+      return fmtDate(HOJE);
+    };
+    // QA: congela o passeio no segundo pedido (negativo encerra)
+    window.__qaTour = (sec) => {
+      if (sec < 0) { if (tour) stopTour(); return null; }
+      if (!tour) startTour();
+      tour.fixed = sec;
+      apply(displayT);
+      updateTour(performance.now());
+      renderFrame();
+      return { total: TOUR_TOTAL, pos: camera.position.toArray().map(v => +v.toFixed(2)) };
+    };
+
+    slider.value = Math.round(targetT * 1000);
+    slider.addEventListener('input', () => {
+      if (tour) stopTour();
+      viewMode = 'obra';
+      markView();
+      targetT = slider.value / 1000;
+      anim = null;
+      displayT = targetT;
+      apply(displayT);
+    });
+    document.getElementById('btnInicio').onclick = () => { if (tour) stopTour(); viewMode = 'obra'; markView(); setTarget(0, false); };
+    document.getElementById('btnFim').onclick = () => flyTo('obra');
+    document.getElementById('btnHoje').onclick = () => {
+      if (tour) stopTour();
+      viewMode = 'obra'; markView();
+      setTarget(dateToT(HOJE), false);
+      camFly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: VIEWS.obra.pos.clone(), t1: VIEWS.obra.tgt.clone(), k: 0 };
+    };
+    document.getElementById('btnSS2').onclick = () => flyTo('ss2');
+    document.getElementById('btnSS1').onclick = () => flyTo('ss1');
+    document.getElementById('btnTerreo').onclick = () => flyTo('terreo');
+    document.getElementById('btnPav2').onclick = () => flyTo('pav2');
+    document.getElementById('btnRampa').onclick = () => flyTo('rampa');
+    btnTour.onclick = () => { if (tour) stopTour(); else startTour(); };
+    // Recentralizar: volta para a vista do modo atual sem mexer na data
+    function recentralizar() {
+      if (walk) { startWalk(walk.floor); return; }
+      if (tour) stopTour();
+      const v = VIEWS[viewMode] || VIEWS.obra;
+      camFly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: v.pos.clone(), t1: v.tgt.clone(), k: 0 };
+    }
+    document.getElementById('btnCentro').onclick = recentralizar;
+    controls.addEventListener('start', () => { camFly = null; });
+    // duplo clique/duplo toque: aproxima e gira em volta do ponto tocado
+    const ray = new THREE.Raycaster(); ray.layers.set(0);
+    const ndc = new THREE.Vector2();
+    function visivel(o) { for (; o; o = o.parent) if (!o.visible) return false; return true; }
+    function focaPonto(cx, cy) {
+      if (walk || tour) return;
+      const r = canvas.getBoundingClientRect();
+      ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      const hit = ray.intersectObjects(scene.children, true).find(h => h.object.isMesh && visivel(h.object));
+      window.__qaFoco = { n: (window.__qaFoco?.n || 0) + 1, hit: !!hit };
+      if (!hit) return;
+      const alvo = hit.point.clone();
+      const dir = camera.position.clone().sub(controls.target);
+      const dist = Math.max(3, Math.min(dir.length() * 0.45, 14));
+      dir.setLength(dist);
+      camFly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: alvo.clone().add(dir), t1: alvo, k: 0 };
+    }
+    canvas.addEventListener('dblclick', e => focaPonto(e.clientX, e.clientY));
+    // visual-v8f-livre: o giro passa a ser em volta do ponto clicado/tocado (a câmera não pula, só troca o pivô)
+    function pivoNoPonto(cx, cy) {
+      if (walk || tour || camFly) return;
+      const r = canvas.getBoundingClientRect();
+      ndc.set(((cx - r.left) / r.width) * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      const hit = ray.intersectObjects(scene.children, true).find(h => h.object.isMesh && visivel(h.object));
+      let pt = hit && hit.distance <= 160 ? hit.point : null;
+      if (!pt) { const chao = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0); const q = new THREE.Vector3(); if (ray.ray.intersectPlane(chao, q) && q.distanceTo(camera.position) < 160) pt = q; }
+      if (!pt) return;
+      controls.target.copy(pt); controls.update();
+      window.__qaPivo = pt.toArray().map(v => +v.toFixed(2));
+    }
+    canvas.addEventListener('pointerdown', e => { if (e.isPrimary) pivoNoPonto(e.clientX, e.clientY); }, { capture: true });
+    // WASD (e Shift para correr) anda pelo chão na direção em que a câmera olha; setas também andam
+    const teclas = new Set();
+    const ehCampo = el => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable);
+    addEventListener('keydown', e => { if (ehCampo(document.activeElement) && document.activeElement.type !== 'range') return; const SETAS = { arrowup: 'w', arrowdown: 's', arrowleft: 'a', arrowright: 'd' }; let k = e.key.toLowerCase(); if (SETAS[k] && !(document.activeElement && document.activeElement.type === 'range')) { k = SETAS[k]; e.preventDefault(); } if ('wasdqe'.includes(k) && k.length === 1) { teclas.add(k); camFly = null; } if (e.key === 'Shift') teclas.add('shift'); });
+    addEventListener('keyup', e => { const SETAS = { arrowup: 'w', arrowdown: 's', arrowleft: 'a', arrowright: 'd' }; const k = e.key.toLowerCase(); teclas.delete(SETAS[k] || k); if (e.key === 'Shift') teclas.delete('shift'); });
+    addEventListener('blur', () => teclas.clear());
+    const _f = new THREE.Vector3(), _r = new THREE.Vector3(), _m = new THREE.Vector3();
+    function andaTeclado(dt) {
+      if (walk || !teclas.size || tour) return;
+      camera.getWorldDirection(_f); _f.y = 0; if (_f.lengthSq() < 1e-6) return; _f.normalize();
+      _r.set(-_f.z, 0, _f.x);
+      _m.set(0, 0, 0);
+      if (teclas.has('w')) _m.add(_f); if (teclas.has('s')) _m.sub(_f);
+      if (teclas.has('d')) _m.add(_r); if (teclas.has('a')) _m.sub(_r);
+      if (teclas.has('e')) _m.y += 1; if (teclas.has('q')) _m.y -= 1;
+      if (_m.lengthSq() === 0) return;
+      const dist = camera.position.distanceTo(controls.target);
+      const vel = Math.max(4, Math.min(dist * 0.7, 40)) * (teclas.has('shift') ? 2.5 : 1);
+      _m.normalize().multiplyScalar(vel * dt);
+      camera.position.add(_m); controls.target.add(_m);
+    }
+    window.__qaTeclas = () => [...teclas];
+    // dois toques rápidos no celular (eventos de ponteiro, funcionam junto com a câmera)
+    let ultimoToque = 0, toqueX = 0, toqueY = 0, dedos = 0, baixoT = 0, baixoX = 0, baixoY = 0, multi = false;
+    canvas.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'touch') return;
+      dedos++; if (dedos > 1) multi = true;
+      if (dedos === 1) { multi = false; baixoT = performance.now(); baixoX = e.clientX; baixoY = e.clientY; }
+    });
+    const fimToque = e => {
+      if (e.pointerType !== 'touch') return;
+      dedos = Math.max(0, dedos - 1);
+      if (dedos > 0) return;
+      const agora = performance.now();
+      const toqueCurto = !multi && agora - baixoT < 280 && Math.hypot(e.clientX - baixoX, e.clientY - baixoY) < 12;
+      if (!toqueCurto) { ultimoToque = 0; return; }
+      if (agora - ultimoToque < 380 && Math.hypot(e.clientX - toqueX, e.clientY - toqueY) < 35) { focaPonto(e.clientX, e.clientY); ultimoToque = 0; }
+      else { ultimoToque = agora; toqueX = e.clientX; toqueY = e.clientY; }
+    };
+    canvas.addEventListener('pointerup', fimToque);
+    canvas.addEventListener('pointercancel', e => { if (e.pointerType === 'touch') { dedos = Math.max(0, dedos - 1); ultimoToque = 0; } });
+
+    // ---- Passeio interno em 1ª pessoa (amostra; teto do pavimento visível; sem móveis)
+    const EYE = 1.65;
+    const WALK_CUT = {
+      ss2: new Set(['ss1', 'ss1slab', 'terreo', 'terreoTeto', 'pav2', 'pav2Teto', 'caixa', 'fundacao', 'entorno']),
+      ss1: new Set(['ss2', 'terreo', 'terreoTeto', 'pav2', 'pav2Teto', 'caixa', 'fundacao', 'entorno']),
+      terreo: new Set(['ss2', 'ss1', 'rampa', 'ss2slab', 'ss1slab', 'pav2', 'pav2Teto', 'caixa', 'fundacao']),
+      pav2: new Set(['ss2', 'ss1', 'rampa', 'ss2slab', 'ss1slab', 'caixa', 'fundacao', 'terreo'])
+    };
+    const PAV_NOME = { ss2: 'Subsolo 2', ss1: 'Subsolo 1', terreo: 'Térreo', pav2: '2º pavimento' };
+    // coordenadas da planta (z_three = -z_planta); yaw 0 olha para o norte (-Z)
+    const SPAWN = {
+      terreo: { x: 16.00, z: -5.60, yaw: -Math.PI / 2 },
+      pav2:   { x: 22.80, z: -5.00, yaw: -Math.PI / 2 },
+      ss1:    { x: 16.00, z: -8.60, yaw: -Math.PI / 2 },
+      ss2:    { x: 16.00, z: -8.60, yaw: -Math.PI / 2 }
+    };
+    let walk = null;
+    let hudNomeTxt = '—';
+    let __qaColisao = false;
+    const fillWalk = new THREE.PointLight(0xfff2dd, 0.9, 11, 2);
+    fillWalk.visible = false;
+    camera.add(fillWalk);
+    scene.add(camera);
+    const _wFwd = new THREE.Vector3(), _wRight = new THREE.Vector3(), _wMove = new THREE.Vector3();
+    const _wOri = new THREE.Vector3(), _wDir = new THREE.Vector3();
+    const rayWalk = new THREE.Raycaster();
+    const RAIO = 0.30;
+
+    function meshesColisao() {
+      const out = [];
+      scene.traverse(o => {
+        if (!o.isMesh || !visivel(o)) return;
+        let p = o;
+        while (p) { if (p.userData && p.userData.isLabel) return; p = p.parent; }
+        out.push(o);
+      });
+      return out;
+    }
+    function aplicaOlhar() {
+      if (!walk) return;
+      camera.rotation.order = 'YXZ';
+      camera.rotation.y = walk.yaw;
+      camera.rotation.x = walk.pitch;
+      camera.rotation.z = 0;
+      _wFwd.set(-Math.sin(walk.yaw), 0, -Math.cos(walk.yaw));
+      controls.target.copy(camera.position).add(_wFwd);
+    }
+    function bloqueado(ox, oy, oz, dx, dz, dist) {
+      if (dist < 1e-6) return false;
+      _wDir.set(dx, 0, dz).normalize();
+      rayWalk.near = 0.02;
+      rayWalk.far = dist + RAIO;
+      const meshes = walk.meshes || meshesColisao();
+      for (const hy of [oy - 1.35, oy - 0.75, oy - 0.15]) {
+        _wOri.set(ox, hy, oz);
+        rayWalk.set(_wOri, _wDir);
+        const hits = rayWalk.intersectObjects(meshes, false);
+        for (const h of hits) {
+          const n = h.face && h.face.normal;
+          if (n) {
+            const nw = n.clone().transformDirection(h.object.matrixWorld);
+            if (Math.abs(nw.y) > 0.55) continue;
+          }
+          if (h.distance < dist + RAIO) return true;
+        }
+      }
+      return false;
+    }
+    function temPiso(x, z, yOlho) {
+      const meshes = walk.meshes || meshesColisao();
+      rayWalk.near = 0.05;
+      rayWalk.far = EYE + 0.6;
+      rayWalk.set(new THREE.Vector3(x, yOlho, z), new THREE.Vector3(0, -1, 0));
+      const hits = rayWalk.intersectObjects(meshes, false);
+      return hits.length > 0 && hits[0].distance < EYE + 0.55;
+    }
+    function tentaAndar(dx, dz) {
+      if (!walk) return;
+      const ox = camera.position.x, oy = camera.position.y, oz = camera.position.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist < 1e-6) return;
+      const nx = ox + dx, nz = oz + dz;
+      if (!bloqueado(ox, oy, oz, dx, dz, dist) && temPiso(nx, nz, oy)) {
+        camera.position.x = nx; camera.position.z = nz;
+        return;
+      }
+      __qaColisao = true;
+      if (!bloqueado(ox, oy, oz, dx, 0, Math.abs(dx)) && temPiso(ox + dx, oz, oy)) {
+        camera.position.x = ox + dx; return;
+      }
+      if (!bloqueado(ox, oy, oz, 0, dz, Math.abs(dz)) && temPiso(ox, oz + dz, oy)) {
+        camera.position.z = oz + dz;
+      }
+    }
+    function atualizaHud() {
+      if (!walk) return;
+      const y0 = Y[walk.floor];
+      let best = null, bestD = 5.5;
+      for (const p of parts) {
+        if (!p.userData.isLabel || !p.visible) continue;
+        const wp = new THREE.Vector3();
+        p.getWorldPosition(wp);
+        if (Math.abs(wp.y - (y0 + 0.9)) > 2.2 && Math.abs(wp.y - camera.position.y) > 2.8) continue;
+        const d = Math.hypot(wp.x - camera.position.x, wp.z - camera.position.z);
+        if (d < bestD) { bestD = d; best = (p.userData.label || '').replace(/\n/g, ' '); }
+      }
+      hudNomeTxt = best || PAV_NOME[walk.floor];
+      const elN = document.getElementById('hudNome');
+      const elP = document.getElementById('hudPav');
+      if (elN && elN.textContent !== hudNomeTxt) elN.textContent = hudNomeTxt;
+      if (elP) elP.textContent = PAV_NOME[walk.floor];
+    }
+    function markWalk() {
+      const on = !!walk;
+      document.body.classList.toggle('walking', on);
+      const bw = document.getElementById('btnWalk');
+      if (bw) {
+        bw.classList.toggle('on', on);
+        bw.textContent = on ? 'Sair do passeio' : 'Passeio interno';
+      }
+      const map = { ss2: 'btnWSS2', ss1: 'btnWSS1', terreo: 'btnWTerreo', pav2: 'btnWPav2' };
+      for (const [k, id] of Object.entries(map)) {
+        const b = document.getElementById(id);
+        if (b) b.classList.toggle('on', on && walk.floor === k);
+      }
+      const dica = document.getElementById('hudDica');
+      if (dica) dica.textContent = ('ontouchstart' in window)
+        ? 'Arraste com um dedo para olhar · use as setas para andar'
+        : 'Clique na imagem para olhar em volta · W A S D anda · Esc solta o mouse';
+    }
+    function restoreOrbitCamera() {
+      if (document.pointerLockElement) document.exitPointerLock();
+      for (const p of parts) {
+        if (!p.userData.isLabel) continue;
+        p.traverse(o => { if (o.isSprite && o.userData._s0) o.scale.copy(o.userData._s0); });
+      }
+      fillWalk.visible = false;
+      controls.enabled = true;
+      camera.fov = 40;
+      camera.near = 0.08;
+      camera.rotation.set(0, 0, 0);
+      camera.rotation.order = 'XYZ';
+      camera.updateProjectionMatrix();
+    }
+    function startWalk(floor) {
+      if (tour) stopTour();
+      camFly = null;
+      if (document.pointerLockElement) document.exitPointerLock();
+      const fl = SPAWN[floor] ? floor : 'terreo';
+      const sp = SPAWN[fl];
+      const y = Y[fl] + EYE;
+      walk = { floor: fl, yaw: sp.yaw, pitch: 0, meshes: null };
+      viewMode = fl;
+      setTarget(1, true);
+      controls.enabled = false;
+      camera.fov = 68;
+      camera.near = 0.06;
+      camera.updateProjectionMatrix();
+      camera.position.set(sp.x, y, sp.z);
+      fillWalk.visible = true;
+      fillWalk.position.set(0.15, 0.1, -0.2);
+      aplicaOlhar();
+      walk.meshes = meshesColisao();
+      for (const p of parts) {
+        if (!p.userData.isLabel) continue;
+        p.traverse(o => {
+          if (!o.isSprite) return;
+          if (!o.userData._s0) o.userData._s0 = o.scale.clone();
+          o.scale.copy(o.userData._s0).multiplyScalar(0.42);
+        });
+      }
+      setMin('cardTempo', true);
+      markView();
+      markWalk();
+      atualizaHud();
+    }
+    function stopWalk() {
+      if (!walk) return;
+      const fl = walk.floor;
+      walk = null;
+      restoreOrbitCamera();
+      markWalk();
+      flyTo(fl);
+    }
+    function andaWalk(dt) {
+      if (!walk) return;
+      camera.position.y = Y[walk.floor] + EYE;
+      _wFwd.set(-Math.sin(walk.yaw), 0, -Math.cos(walk.yaw));
+      _wRight.set(-_wFwd.z, 0, _wFwd.x);
+      _wMove.set(0, 0, 0);
+      if (teclas.has('w')) _wMove.add(_wFwd);
+      if (teclas.has('s')) _wMove.sub(_wFwd);
+      if (teclas.has('d')) _wMove.add(_wRight);
+      if (teclas.has('a')) _wMove.sub(_wRight);
+      if (_wMove.lengthSq() > 0) {
+        const vel = (teclas.has('shift') ? 5.2 : 2.8);
+        _wMove.normalize().multiplyScalar(vel * dt);
+        tentaAndar(_wMove.x, _wMove.z);
+      }
+      camera.position.y = Y[walk.floor] + EYE;
+      aplicaOlhar();
+      atualizaHud();
+    }
+
+    const btnWalk = document.getElementById('btnWalk');
+    btnWalk.onclick = () => { if (walk) stopWalk(); else startWalk('terreo'); };
+    document.getElementById('btnWTerreo').onclick = () => startWalk('terreo');
+    document.getElementById('btnWPav2').onclick = () => startWalk('pav2');
+    document.getElementById('btnWSS1').onclick = () => startWalk('ss1');
+    document.getElementById('btnWSS2').onclick = () => startWalk('ss2');
+
+    canvas.addEventListener('click', () => {
+      if (!walk) return;
+      if (!('ontouchstart' in window) && document.pointerLockElement !== canvas) {
+        canvas.requestPointerLock && canvas.requestPointerLock();
+      }
+    });
+    addEventListener('mousemove', ev => {
+      if (!walk) return;
+      if (document.pointerLockElement !== canvas) return;
+      walk.yaw -= ev.movementX * 0.0022;
+      walk.pitch = Math.max(-1.15, Math.min(1.15, walk.pitch - ev.movementY * 0.0022));
+    });
+    addEventListener('pointerlockchange', () => {
+      const dica = document.getElementById('hudDica');
+      if (!dica || !walk) return;
+      dica.textContent = document.pointerLockElement === canvas
+        ? 'W A S D anda · Shift corre · Esc solta o mouse'
+        : 'Clique na imagem para olhar em volta · W A S D anda · Esc solta o mouse';
+    });
+    let lookDrag = null;
+    canvas.addEventListener('pointerdown', ev => {
+      if (!walk || ev.button) return;
+      if (document.pointerLockElement === canvas) return;
+      lookDrag = { id: ev.pointerId, x: ev.clientX, y: ev.clientY };
+      try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+    canvas.addEventListener('pointermove', ev => {
+      if (!walk || !lookDrag || ev.pointerId !== lookDrag.id) return;
+      const dx = ev.clientX - lookDrag.x, dy = ev.clientY - lookDrag.y;
+      lookDrag.x = ev.clientX; lookDrag.y = ev.clientY;
+      walk.yaw -= dx * 0.005;
+      walk.pitch = Math.max(-1.15, Math.min(1.15, walk.pitch - dy * 0.005));
+    });
+    const fimLook = ev => {
+      if (lookDrag && ev.pointerId === lookDrag.id) lookDrag = null;
+    };
+    canvas.addEventListener('pointerup', fimLook);
+    canvas.addEventListener('pointercancel', fimLook);
+
+    for (const b of document.querySelectorAll('#padAndar button')) {
+      const k = b.dataset.k;
+      const down = ev => { ev.preventDefault(); ev.stopPropagation(); teclas.add(k); };
+      const up = ev => { ev.preventDefault(); teclas.delete(k); };
+      b.addEventListener('pointerdown', down);
+      b.addEventListener('pointerup', up);
+      b.addEventListener('pointerleave', up);
+      b.addEventListener('pointercancel', up);
+    }
+
+    window.__qaWalk = (floor) => { startWalk(floor || 'terreo'); renderFrame(); return window.__qaWalkInfo(); };
+    window.__qaWalkStop = () => { if (walk) { const fl = walk.floor; walk = null; restoreOrbitCamera(); markWalk(); viewMode = fl; markView(); } return true; };
+    window.__qaOlhar = (mx, my) => {
+      if (!walk) return null;
+      walk.yaw -= (mx || 0) * 0.0022;
+      walk.pitch = Math.max(-1.15, Math.min(1.15, walk.pitch - (my || 0) * 0.0022));
+      aplicaOlhar(); renderFrame();
+      return window.__qaWalkInfo();
+    };
+    window.__qaWalkInfo = () => ({
+      on: !!walk,
+      floor: walk ? walk.floor : null,
+      pos: camera.position.toArray().map(v => +v.toFixed(3)),
+      yaw: walk ? +walk.yaw.toFixed(3) : null,
+      pitch: walk ? +walk.pitch.toFixed(3) : null,
+      room: hudNomeTxt,
+      yOlho: walk ? +(Y[walk.floor] + EYE).toFixed(3) : null,
+      colisao: __qaColisao,
+      fov: camera.fov
+    });
+
+    function resize() {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight, false);
+      if (composer) { composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(innerWidth, innerHeight); }
+    }
+    function renderFrame() {
+      if (composer) composer.render(); else renderer.render(scene, camera);
+      // rótulos (camada 1) por cima da imagem final
+      const bg = scene.background, fog = scene.fog;
+      scene.background = null; scene.fog = null;
+      renderer.autoClear = false; renderer.shadowMap.autoUpdate = false;
+      camera.layers.set(1);
+      renderer.render(scene, camera);
+      camera.layers.set(0);
+      renderer.autoClear = true; renderer.shadowMap.autoUpdate = true;
+      scene.background = bg; scene.fog = fog;
+    }
+    addEventListener('resize', resize);
+
+    let lastTs = performance.now();
+    function loop(ts) {
+      requestAnimationFrame(loop);
+      const dt = Math.min(0.05, (ts - lastTs) / 1000) || 0.016;
+      lastTs = ts;
+      if (anim) {
+        const u = Math.min(1, (ts - anim.t0) / anim.dur);
+        const e = u * u * (3 - 2 * u);
+        displayT = anim.from + (anim.to - anim.from) * e;
+        if (u >= 1) { displayT = anim.to; anim = null; }
+        apply(displayT);
+      } else if (Math.abs(displayT - targetT) > 0.0002) {
+        displayT = targetT;
+        apply(displayT);
+      }
+      if (walk) {
+        andaWalk(dt);
+      } else if (tour) updateTour(ts);
+      else {
+        if (camFly) {
+          if (camFly.s == null) camFly.s = ts;
+          camFly.k = Math.min(1, (ts - camFly.s) / 1150);
+          const e = 1 - Math.pow(1 - camFly.k, 3);
+          camera.position.lerpVectors(camFly.p0, camFly.p1, e);
+          controls.target.lerpVectors(camFly.t0, camFly.t1, e);
+          if (camFly.k >= 1) camFly = null;
+        }
+        andaTeclado(dt);
+        controls.update();
+        limitaAlvo();
+      }
+      renderFrame();
+    }
+
+    (async () => {
+      try {
+        await Promise.all([loadSky(), loadModel()]);
+      } catch (e) {
+        loadTxt.textContent = 'Não foi possível carregar o modelo 3D. Recarregue a página.';
+        console.error(e);
+        return;
+      }
+      setupComposer();
+      resize();
+      apply(displayT);
+      markView();
+      window.__qaLoadMs = Math.round(performance.now() - t0Load);
+      const ld = document.getElementById('loading');
+      ld.style.opacity = 0;
+      setTimeout(() => ld.remove(), 700);
+      startWalk('terreo');
+      window.__qaReady = true;
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
