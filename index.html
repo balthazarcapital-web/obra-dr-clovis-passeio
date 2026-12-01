@@ -9,6 +9,7 @@
   <!-- visual-v8b-paineis -->
   <!-- visual-v8c-celular -->
   <!-- visual-v8d-camera -->
+  <!-- visual-passeio-a4-paredes: ambientes vazios, paredes pintadas por ambiente, pisos mantidos -->
   <!-- visual-passeio-a3-moveis: móveis com formas reais, PBR e pisos por ambiente -->
   <!-- visual-passeio-a2-moveis: móveis ilustrativos nos ambientes com retângulo confirmado -->
   <!-- visual-passeio-a1: amostra de passeio interno em 1ª pessoa (link separado do protótipo) -->
@@ -147,8 +148,8 @@
   <canvas id="c"></canvas>
   <div id="fade"></div>
   <div id="loading"><div class="title">Obra Dr. Clóvis — passeio interno</div><div class="bar"><i id="loadBar"></i></div><span id="loadTxt">Carregando modelo 3D…</span></div>
-  <div id="hudAmbiente"><div class="pav" id="hudPav">Térreo</div><div class="nome" id="hudNome">—</div><div class="dica" id="hudDica">Clique na imagem para olhar em volta · W A S D anda</div><div class="aviso">Móveis em posição ilustrativa (sem projeto de interiores)</div></div>
-  <div id="creditos"><b>Créditos.</b> Móveis modelados para esta amostra no Blender 4.2, com proporções reais. Texturas PBR Wood051, WoodFloor051, Tiles107 e Metal032: ambientCG (CC0 1.0), ambientcg.com. Céu HDR: Poly Haven (CC0). Tecido, couro e quadros gerados para esta amostra.</div>
+  <div id="hudAmbiente"><div class="pav" id="hudPav">Térreo</div><div class="nome" id="hudNome">—</div><div class="dica" id="hudDica">Clique na imagem para olhar em volta · W A S D anda</div></div>
+  <div id="creditos"><b>Créditos.</b> Céu HDR: Poly Haven (CC0). Pisos: WoodFloor051 e Tiles107 — ambientCG (CC0 1.0), ambientcg.com.</div>
   <div id="mira"></div>
   <div id="padAndar">
     <span class="vazio"></span><button type="button" data-k="w" aria-label="Andar para frente">↑</button><span class="vazio"></span>
@@ -225,7 +226,7 @@
         this.arcTo(x,y+h,x,y,r); this.arcTo(x,y,x+w,y,r); this.closePath();
       };
     }
-    const MODEL_URL = 'modelo/obra-dr-clovis.glb?v=passeio-a3';   // versão no nome evita o navegador usar o modelo antigo guardado
+    const MODEL_URL = 'modelo/obra-dr-clovis.glb?v=passeio-a4';   // versão no nome evita o navegador usar o modelo antigo guardado
     const SKY_URL = 'modelo/ceu_1k.hdr';
     const DRACO_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/';
     const params = new URLSearchParams(location.search);
@@ -1171,21 +1172,15 @@
     });
 
 
-    let MOVEIS = [];
     let PISOS = [];
-    let LUZES = [];
-    const KIT_URL = 'modelo/moveis-kit.glb?v=passeio-a3';
+    let PAREDES = [];
     const TEX_BASE = 'modelo/tex/';
-    const moveisGroup = new THREE.Group();
-    moveisGroup.name = 'moveis';
-    scene.add(moveisGroup);
     const pisosGroup = new THREE.Group();
     pisosGroup.name = 'pisos';
     scene.add(pisosGroup);
-    const luzesGroup = new THREE.Group();
-    luzesGroup.name = 'luzes-ambientes';
-    scene.add(luzesGroup);
-    const kitTemplates = {};
+    const paredesGroup = new THREE.Group();
+    paredesGroup.name = 'pintura-paredes';
+    scene.add(paredesGroup);
     const texLoader = new THREE.TextureLoader();
     const floorMats = {};
 
@@ -1210,7 +1205,7 @@
       let src = floorMats[key];
       if (!src) {
         if (tipo === 'vinyl') src = texPBR('woodfloor', 1);
-        else src = texPBR('tiles107', 1); // porcelain + ceramic
+        else src = texPBR('tiles107', 1);
         floorMats[key] = src;
       }
       const tile = tipo === 'vinyl' ? 1.8 : (tipo === 'ceramic' ? 1.4 : 2.2);
@@ -1221,8 +1216,6 @@
         envMapIntensity: 0.7,
         color: tipo === 'ceramic' ? 0xf2f0ea : 0xffffff
       });
-      mat.map.repeat.set(wu / tile, du / tile);
-      // maps are shared; UV repeat is set per texture object. Use unique clones for varied scale.
       mat.map = src.col.clone(); mat.map.needsUpdate = true;
       mat.normalMap = src.nor.clone(); mat.normalMap.needsUpdate = true;
       mat.roughnessMap = src.rough.clone(); mat.roughnessMap.needsUpdate = true;
@@ -1238,47 +1231,32 @@
 
     function visMoveis() {
       const fl = walk ? walk.floor : (viewMode === 'obra' ? null : viewMode);
-      for (const o of moveisGroup.children) o.visible = !fl || o.userData.layer === fl;
       for (const o of pisosGroup.children) o.visible = !fl || o.userData.layer === fl;
-      for (const o of luzesGroup.children) {
-        // luzes só no passeio / vista do pavimento, para manter o FPS
-        o.visible = !!fl && o.userData.layer === fl;
-      }
+      for (const o of paredesGroup.children) o.visible = !fl || o.userData.layer === fl;
     }
 
-    function parseHexColor(s) {
-      const n = parseInt(String(s).replace('#', ''), 16);
-      return new THREE.Color(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
-    }
-
-    function buildMoveis() {
-      moveisGroup.clear();
-      pisosGroup.clear();
-      luzesGroup.clear();
-      for (const p of MOVEIS) {
-        const tmpl = kitTemplates[p.kit];
-        if (!tmpl) { console.warn('kit ausente', p.kit, p.kind); continue; }
-        const inst = tmpl.clone(true);
-        inst.visible = true;
-        inst.position.set(p.x, Y[p.floor] + (p.y0 || 0), -p.z);
-        inst.rotation.y = ((p.dir || 0) * Math.PI) / 180;
-        const ud = { layer: p.floor, isMovel: true, room: p.room, kind: p.kind, xz: p.xz, kit: p.kit };
-        if (p.collide === false) ud.noCollide = true;
-        inst.userData = ud;
-        inst.name = 'movel-' + p.kind;
-        inst.traverse(o => {
-          if (o.isMesh) {
-            o.castShadow = true;
-            o.receiveShadow = true;
-            o.userData = ud;
-          }
+    const matParedeCache = {};
+    function matParede(hex) {
+      if (!matParedeCache[hex]) {
+        matParedeCache[hex] = new THREE.MeshStandardMaterial({
+          color: hex,
+          roughness: 0.86,
+          metalness: 0.0,
+          envMapIntensity: 0.35,
+          polygonOffset: true,
+          polygonOffsetFactor: -1,
+          polygonOffsetUnits: -2
         });
-        moveisGroup.add(inst);
       }
+      return matParedeCache[hex];
+    }
+
+    function buildAcabamentos() {
+      pisosGroup.clear();
+      paredesGroup.clear();
       for (const f of PISOS) {
         const w = f.x1 - f.x0, d = f.z1 - f.z0;
-        const geo = new THREE.PlaneGeometry(w, d);
-        const mesh = new THREE.Mesh(geo, matPiso(f.mat, w, d));
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, d), matPiso(f.mat, w, d));
         mesh.rotation.x = -Math.PI / 2;
         mesh.position.set((f.x0 + f.x1) / 2, Y[f.floor] + 0.012, -(f.z0 + f.z1) / 2);
         mesh.receiveShadow = true;
@@ -1287,42 +1265,25 @@
         mesh.name = 'piso-' + f.mat;
         pisosGroup.add(mesh);
       }
-      for (const L of LUZES) {
-        const col = parseHexColor(L.color || '#fff4e8');
-        const light = new THREE.PointLight(col, L.intensity || 4, L.distance || 6, 2);
-        light.position.set(L.x, L.y, -L.z);
-        light.castShadow = false;
-        light.userData = { layer: L.floor, isLight: true, room: L.name };
-        light.name = 'luz-' + L.floor;
-        luzesGroup.add(light);
+      for (const p of PAREDES) {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(p.sx, p.sy, p.sz), matParede(p.color));
+        mesh.position.set(p.x, Y[p.floor] + p.y0 + p.sy / 2, -p.z);
+        mesh.castShadow = false;
+        mesh.receiveShadow = true;
+        mesh.userData = { layer: p.floor, noCollide: true, isPaint: true, room: p.room };
+        mesh.name = 'pintura-' + (p.side || 'parede');
+        paredesGroup.add(mesh);
       }
       visMoveis();
     }
 
-    function loadMoveisKit() {
-      return Promise.all([
-        fetch('dados/moveis.json?v=passeio-a3').then(r => {
-          if (!r.ok) throw new Error('moveis.json ' + r.status);
-          return r.json();
-        }),
-        new Promise((resolve, reject) => {
-          gltfLoader.load(KIT_URL, resolve, undefined, reject);
-        })
-      ]).then(([data, gltf]) => {
-        MOVEIS = data.pieces || [];
+    function loadAcabamentos() {
+      return fetch('dados/paredes.json?v=passeio-a4').then(r => {
+        if (!r.ok) throw new Error('paredes.json ' + r.status);
+        return r.json();
+      }).then(data => {
         PISOS = data.floors || [];
-        LUZES = data.lights || [];
-        const hidden = new THREE.Group();
-        hidden.visible = false;
-        hidden.name = 'kit-templates';
-        scene.add(hidden);
-        for (const c of gltf.scene.children.slice()) {
-          c.position.set(0, 0, 0);
-          c.updateMatrixWorld(true);
-          hidden.add(c);
-          kitTemplates[c.name] = c;
-        }
-        console.log('kit móveis', Object.keys(kitTemplates).length, 'peças', MOVEIS.length);
+        PAREDES = data.walls || [];
       });
     }
 
@@ -1350,11 +1311,7 @@
       const after = camera.position.toArray().map(v => +v.toFixed(4));
       return { before, after, colisao: __qaColisao, dx: +(after[0]-before[0]).toFixed(4), dz: +(after[2]-before[2]).toFixed(4), y: after[1] };
     };
-    window.__qaMoveis = (floor) => MOVEIS.filter(p => !floor || p.floor === floor).map(p => ({
-      room: p.room, kind: p.kind, x: p.x, z: p.z, sx: p.sx, sz: p.sz,
-      three: [p.x, +(Y[p.floor] + p.y0 + p.sy/2).toFixed(3), +(-p.z).toFixed(3)],
-      xz: p.xz
-    }));
+    window.__qaMoveis = () => [];
 
     window.__qaFps = () => __qaFps;
     function resize() {
@@ -1415,7 +1372,7 @@
 
     (async () => {
       try {
-        await Promise.all([loadSky(), loadModel(), loadMoveisKit()]);
+        await Promise.all([loadSky(), loadModel(), loadAcabamentos()]);
       } catch (e) {
         loadTxt.textContent = 'Não foi possível carregar o modelo 3D. Recarregue a página.';
         console.error(e);
@@ -1429,7 +1386,7 @@
       const ld = document.getElementById('loading');
       ld.style.opacity = 0;
       setTimeout(() => ld.remove(), 700);
-      buildMoveis();
+      buildAcabamentos();
       startWalk('terreo');
       window.__qaReady = true;
       requestAnimationFrame(loop);
