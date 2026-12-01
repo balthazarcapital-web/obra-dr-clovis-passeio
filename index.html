@@ -9,6 +9,7 @@
   <!-- visual-v8b-paineis -->
   <!-- visual-v8c-celular -->
   <!-- visual-v8d-camera -->
+  <!-- visual-passeio-a2-moveis: móveis ilustrativos nos ambientes com retângulo confirmado -->
   <!-- visual-passeio-a1: amostra de passeio interno em 1ª pessoa (link separado do protótipo) -->
   <!-- visual-v8g-mouse: esquerdo gira no ponto clicado, meio/direito arrastam, roda zoom no cursor -->
   <!-- visual-v8f-livre: WASD/setas, giro em volta do ponto clicado, zoom no cursor; araucárias do projeto (implantação) -->
@@ -108,6 +109,7 @@
     #hudAmbiente .pav { font-size: 11px; color: #9aa8b6; text-transform: uppercase; letter-spacing: .08em; }
     #hudAmbiente .nome { font-size: 18px; font-weight: 700; margin-top: 2px; }
     #hudAmbiente .dica { font-size: 11px; color: #9aa8b6; margin-top: 4px; line-height: 1.35; }
+    #hudAmbiente .aviso { font-size: 10px; color: #8a96a2; margin-top: 5px; font-style: italic; }
     body:not(.walking) #hudAmbiente, body:not(.walking) #padAndar { display: none; }
     #padAndar {
       position: absolute; left: 16px; bottom: 150px; z-index: 4;
@@ -137,7 +139,7 @@
   <canvas id="c"></canvas>
   <div id="fade"></div>
   <div id="loading"><div class="title">Obra Dr. Clóvis — passeio interno</div><div class="bar"><i id="loadBar"></i></div><span id="loadTxt">Carregando modelo 3D…</span></div>
-  <div id="hudAmbiente"><div class="pav" id="hudPav">Térreo</div><div class="nome" id="hudNome">—</div><div class="dica" id="hudDica">Clique na imagem para olhar em volta · W A S D anda</div></div>
+  <div id="hudAmbiente"><div class="pav" id="hudPav">Térreo</div><div class="nome" id="hudNome">—</div><div class="dica" id="hudDica">Clique na imagem para olhar em volta · W A S D anda</div><div class="aviso">Móveis em posição ilustrativa (sem projeto de interiores)</div></div>
   <div id="mira"></div>
   <div id="padAndar">
     <span class="vazio"></span><button type="button" data-k="w" aria-label="Andar para frente">↑</button><span class="vazio"></span>
@@ -214,7 +216,7 @@
         this.arcTo(x,y+h,x,y,r); this.arcTo(x,y,x+w,y,r); this.closePath();
       };
     }
-    const MODEL_URL = 'modelo/obra-dr-clovis.glb?v=passeio-a1';   // versão no nome evita o navegador usar o modelo antigo guardado
+    const MODEL_URL = 'modelo/obra-dr-clovis.glb?v=passeio-a2';   // versão no nome evita o navegador usar o modelo antigo guardado
     const SKY_URL = 'modelo/ceu_1k.hdr';
     const DRACO_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/';
     const params = new URLSearchParams(location.search);
@@ -587,6 +589,7 @@
         lista.innerHTML = feitos.slice(-3).map(e => `<li class="ok">✓ ${e.nome}</li>`).join('') +
           faltam.slice(0, 3).map(e => `<li class="no">○ ${e.nome}</li>`).join('');
       }
+      if (typeof visMoveis === 'function') visMoveis();
     }
 
     // visual-v8e-etapas: o GLB v8b segue a planta (norte para cima com x para a direita), por isso z_three = -z_planta.
@@ -1034,6 +1037,7 @@
       fillWalk.visible = true;
       fillWalk.position.set(0.15, 0.1, -0.2);
       aplicaOlhar();
+      visMoveis();
       walk.meshes = meshesColisao();
       for (const p of parts) {
         if (!p.userData.isLabel) continue;
@@ -1153,6 +1157,64 @@
       fov: camera.fov
     });
 
+
+    const MOVEIS = [{"room": "CONSULT. INDIF. 01", "floor": "terreo", "kind": "mesa", "x": 19.65, "z": 16.605, "sx": 1.4, "sz": 0.65, "y0": 0.0, "sy": 0.75, "color": "#6b5344", "xz": [18.95, 16.28, 20.35, 16.93]}, {"room": "CONSULT. INDIF. 01", "floor": "terreo", "kind": "cadeira", "x": 19.65, "z": 15.47, "sx": 0.48, "sz": 0.48, "y0": 0.0, "sy": 0.46, "color": "#3a434c", "xz": [19.41, 15.23, 19.89, 15.71]}, {"room": "CONSULT. INDIF. 02", "floor": "terreo", "kind": "mesa", "x": 23.155, "z": 16.605, "sx": 1.4, "sz": 0.65, "y0": 0.0, "sy": 0.75, "color": "#6b5344", "xz": [22.455, 16.28, 23.855, 16.93]}, {"room": "CONSULT. INDIF. 02", "floor": "terreo", "kind": "cadeira", "x": 23.155, "z": 15.47, "sx": 0.48, "sz": 0.48, "y0": 0.0, "sy": 0.46, "color": "#3a434c", "xz": [22.915, 15.23, 23.395, 15.71]}, {"room": "CONSULT. INDIF. 03", "floor": "terreo", "kind": "mesa", "x": 25.81, "z": 15.47, "sx": 1.4, "sz": 0.65, "y0": 0.0, "sy": 0.75, "color": "#6b5344", "xz": [25.11, 15.145, 26.51, 15.795]}, {"room": "CONSULT. INDIF. 03", "floor": "terreo", "kind": "cadeira", "x": 27.155, "z": 15.47, "sx": 0.48, "sz": 0.48, "y0": 0.0, "sy": 0.46, "color": "#3a434c", "xz": [26.915, 15.23, 27.395, 15.71]}, {"room": "CONSULT. UROLOGIA / GINECOLOGIA", "floor": "terreo", "kind": "mesa", "x": 31.7, "z": 15.475, "sx": 1.4, "sz": 0.65, "y0": 0.0, "sy": 0.75, "color": "#6b5344", "xz": [31.0, 15.15, 32.4, 15.8]}, {"room": "CONSULT. UROLOGIA / GINECOLOGIA", "floor": "terreo", "kind": "cadeira", "x": 30.51, "z": 15.475, "sx": 0.48, "sz": 0.48, "y0": 0.0, "sy": 0.46, "color": "#3a434c", "xz": [30.27, 15.235, 30.75, 15.715]}, {"room": "TESTE ERGOMÉTRICO", "floor": "terreo", "kind": "maca", "x": 19.45, "z": 8.64, "sx": 1.8, "sz": 0.7, "y0": 0.0, "sy": 0.55, "color": "#cfc6b8", "xz": [18.55, 8.29, 20.35, 8.99]}, {"room": "TESTE ERGOMÉTRICO", "floor": "terreo", "kind": "armario", "x": 19.45, "z": 11.81, "sx": 0.7, "sz": 0.4, "y0": 0.0, "sy": 1.1, "color": "#5c6168", "xz": [19.1, 11.61, 19.8, 12.01]}, {"room": "VESTIÁRIO", "floor": "terreo", "kind": "banco", "x": 21.8, "z": 9.64, "sx": 1.1, "sz": 0.38, "y0": 0.0, "sy": 0.45, "color": "#6b5344", "xz": [21.25, 9.45, 22.35, 9.83]}, {"room": "VESTIÁRIO", "floor": "terreo", "kind": "armario", "x": 21.8, "z": 8.46, "sx": 0.45, "sz": 0.4, "y0": 0.0, "sy": 1.6, "color": "#4a5560", "xz": [21.575, 8.26, 22.025, 8.66]}, {"room": "ULTRASSONOGRAFIA", "floor": "terreo", "kind": "maca", "x": 23.845, "z": 8.64, "sx": 1.8, "sz": 0.7, "y0": 0.0, "sy": 0.55, "color": "#cfc6b8", "xz": [22.945, 8.29, 24.745, 8.99]}, {"room": "ULTRASSONOGRAFIA", "floor": "terreo", "kind": "armario", "x": 23.845, "z": 11.75, "sx": 0.7, "sz": 0.4, "y0": 0.0, "sy": 1.1, "color": "#5c6168", "xz": [23.495, 11.55, 24.195, 11.95]}, {"room": "SALA DE PROCEDIMENTOS", "floor": "terreo", "kind": "maca", "x": 26.61, "z": 8.64, "sx": 1.8, "sz": 0.7, "y0": 0.0, "sy": 0.55, "color": "#cfc6b8", "xz": [25.71, 8.29, 27.51, 8.99]}, {"room": "SALA DE PROCEDIMENTOS", "floor": "terreo", "kind": "armario", "x": 26.61, "z": 11.75, "sx": 0.7, "sz": 0.4, "y0": 0.0, "sy": 1.1, "color": "#5c6168", "xz": [26.26, 11.55, 26.96, 11.95]}, {"room": "CONSULT. INDIF. 04", "floor": "terreo", "kind": "mesa", "x": 31.7, "z": 10.02, "sx": 1.4, "sz": 0.65, "y0": 0.0, "sy": 0.75, "color": "#6b5344", "xz": [31.0, 9.695, 32.4, 10.345]}, {"room": "CONSULT. INDIF. 04", "floor": "terreo", "kind": "cadeira", "x": 30.65, "z": 10.02, "sx": 0.48, "sz": 0.48, "y0": 0.0, "sy": 0.46, "color": "#3a434c", "xz": [30.41, 9.78, 30.89, 10.26]}, {"room": "SALA DE UTILIDADES", "floor": "terreo", "kind": "bancada", "x": 31.8, "z": 6.79, "sx": 1.2, "sz": 0.5, "y0": 0.0, "sy": 0.9, "color": "#5c6168", "xz": [31.2, 6.54, 32.4, 7.04]}, {"room": "CONSULT. INDIF. 05", "floor": "terreo", "kind": "mesa", "x": 31.7, "z": 4.535, "sx": 1.4, "sz": 0.65, "y0": 0.0, "sy": 0.75, "color": "#6b5344", "xz": [31.0, 4.21, 32.4, 4.86]}, {"room": "CONSULT. INDIF. 05", "floor": "terreo", "kind": "cadeira", "x": 30.65, "z": 4.535, "sx": 0.48, "sz": 0.48, "y0": 0.0, "sy": 0.46, "color": "#3a434c", "xz": [30.41, 4.295, 30.89, 4.775]}, {"room": "I.S. NORTE", "floor": "terreo", "kind": "vaso", "x": 31.755, "z": 13.27, "sx": 0.38, "sz": 0.62, "y0": 0.0, "sy": 0.42, "color": "#e8e6e1", "xz": [31.565, 12.96, 31.945, 13.58]}, {"room": "I.S. NORTE", "floor": "terreo", "kind": "lavatorio", "x": 31.755, "z": 12.5, "sx": 0.48, "sz": 0.38, "y0": 0.75, "sy": 0.18, "color": "#e8e6e1", "xz": [31.515, 12.31, 31.995, 12.69]}, {"room": "I.S. CENTRO", "floor": "terreo", "kind": "vaso", "x": 21.795, "z": 11.68, "sx": 0.38, "sz": 0.62, "y0": 0.0, "sy": 0.42, "color": "#e8e6e1", "xz": [21.605, 11.37, 21.985, 11.99]}, {"room": "I.S.M. FUNC.", "floor": "terreo", "kind": "vaso", "x": 26.54, "z": 7.005, "sx": 0.38, "sz": 0.62, "y0": 0.0, "sy": 0.42, "color": "#e8e6e1", "xz": [26.35, 6.695, 26.73, 7.315]}, {"room": "I.S.M. FUNC.", "floor": "terreo", "kind": "lavatorio", "x": 26.305, "z": 7.71, "sx": 0.48, "sz": 0.38, "y0": 0.75, "sy": 0.18, "color": "#e8e6e1", "xz": [26.065, 7.52, 26.545, 7.9]}, {"room": "I.S.F. FUNC.", "floor": "terreo", "kind": "vaso", "x": 27.5, "z": 7.57, "sx": 0.38, "sz": 0.62, "y0": 0.0, "sy": 0.42, "color": "#e8e6e1", "xz": [27.31, 7.26, 27.69, 7.88]}, {"room": "I.S.F. FUNC.", "floor": "terreo", "kind": "lavatorio", "x": 27.5, "z": 6.28, "sx": 0.48, "sz": 0.38, "y0": 0.75, "sy": 0.18, "color": "#e8e6e1", "xz": [27.26, 6.09, 27.74, 6.47]}, {"room": "I.S. P.C.D. PAC.", "floor": "terreo", "kind": "vaso", "x": 23.19, "z": 3.925, "sx": 0.38, "sz": 0.62, "y0": 0.0, "sy": 0.42, "color": "#e8e6e1", "xz": [23.0, 3.615, 23.38, 4.235]}, {"room": "I.S. P.C.D. PAC.", "floor": "terreo", "kind": "lavatorio", "x": 23.22, "z": 4.725, "sx": 0.48, "sz": 0.38, "y0": 0.75, "sy": 0.18, "color": "#e8e6e1", "xz": [22.98, 4.535, 23.46, 4.915]}, {"room": "I.S.F. PAC.", "floor": "terreo", "kind": "vaso", "x": 25.78, "z": 2.63, "sx": 0.38, "sz": 0.62, "y0": 0.0, "sy": 0.42, "color": "#e8e6e1", "xz": [25.59, 2.32, 25.97, 2.94]}, {"room": "I.S.F. PAC.", "floor": "terreo", "kind": "lavatorio", "x": 25.81, "z": 3.43, "sx": 0.48, "sz": 0.38, "y0": 0.75, "sy": 0.18, "color": "#e8e6e1", "xz": [25.57, 3.24, 26.05, 3.62]}, {"room": "I.S.M. PAC.", "floor": "terreo", "kind": "vaso", "x": 27.865, "z": 2.47, "sx": 0.38, "sz": 0.62, "y0": 0.0, "sy": 0.42, "color": "#e8e6e1", "xz": [27.675, 2.16, 28.055, 2.78]}, {"room": "I.S.M. PAC.", "floor": "terreo", "kind": "lavatorio", "x": 27.865, "z": 4.07, "sx": 0.48, "sz": 0.38, "y0": 0.75, "sy": 0.18, "color": "#e8e6e1", "xz": [27.625, 3.88, 28.105, 4.26]}, {"room": "INFUSÃO", "floor": "terreo", "kind": "poltrona", "x": 29.58, "z": 2.38, "sx": 0.7, "sz": 1.5, "y0": 0.0, "sy": 0.55, "color": "#5a6a70", "xz": [29.23, 1.63, 29.93, 3.13]}, {"room": "INFUSÃO", "floor": "terreo", "kind": "mesinha", "x": 29.58, "z": 0.96, "sx": 0.4, "sz": 0.4, "y0": 0.0, "sy": 0.5, "color": "#8a6e4b", "xz": [29.38, 0.76, 29.78, 1.16]}, {"room": "CONSULT. PEDIATRIA 01", "floor": "pav2", "kind": "mesa", "x": 16.375, "z": 9.325, "sx": 1.4, "sz": 0.65, "y0": 0.0, "sy": 0.75, "color": "#6b5344", "xz": [15.675, 9.0, 17.075, 9.65]}, {"room": "CONSULT. PEDIATRIA 01", "floor": "pav2", "kind": "cadeira", "x": 16.375, "z": 7.93, "sx": 0.48, "sz": 0.48, "y0": 0.0, "sy": 0.46, "color": "#3a434c", "xz": [16.135, 7.69, 16.615, 8.17]}, {"room": "CONSULT. PEDIATRIA 02", "floor": "pav2", "kind": "mesa", "x": 20.85, "z": 7.93, "sx": 1.4, "sz": 0.65, "y0": 0.0, "sy": 0.75, "color": "#6b5344", "xz": [20.15, 7.605, 21.55, 8.255]}, {"room": "CONSULT. PEDIATRIA 02", "floor": "pav2", "kind": "cadeira", "x": 19.505, "z": 7.93, "sx": 0.48, "sz": 0.48, "y0": 0.0, "sy": 0.46, "color": "#3a434c", "xz": [19.265, 7.69, 19.745, 8.17]}, {"room": "CONSULT. INDIF. 06", "floor": "pav2", "kind": "mesa", "x": 23.505, "z": 9.325, "sx": 1.4, "sz": 0.65, "y0": 0.0, "sy": 0.75, "color": "#6b5344", "xz": [22.805, 9.0, 24.205, 9.65]}, {"room": "CONSULT. INDIF. 06", "floor": "pav2", "kind": "cadeira", "x": 23.505, "z": 7.95, "sx": 0.48, "sz": 0.48, "y0": 0.0, "sy": 0.46, "color": "#3a434c", "xz": [23.265, 7.71, 23.745, 8.19]}, {"room": "CONSULT. PEDIATRIA 03", "floor": "pav2", "kind": "mesa", "x": 16.175, "z": 0.675, "sx": 1.4, "sz": 0.65, "y0": 0.0, "sy": 0.75, "color": "#6b5344", "xz": [15.475, 0.35, 16.875, 1.0]}, {"room": "CONSULT. PEDIATRIA 03", "floor": "pav2", "kind": "cadeira", "x": 16.175, "z": 2.12, "sx": 0.48, "sz": 0.48, "y0": 0.0, "sy": 0.46, "color": "#3a434c", "xz": [15.935, 1.88, 16.415, 2.36]}, {"room": "I.S. FEM / FRALDÁRIO", "floor": "pav2", "kind": "vaso", "x": 14.86, "z": 5.055, "sx": 0.38, "sz": 0.62, "y0": 0.0, "sy": 0.42, "color": "#e8e6e1", "xz": [14.67, 4.745, 15.05, 5.365]}, {"room": "I.S. FEM / FRALDÁRIO", "floor": "pav2", "kind": "lavatorio", "x": 15.55, "z": 5.66, "sx": 0.48, "sz": 0.38, "y0": 0.75, "sy": 0.18, "color": "#e8e6e1", "xz": [15.31, 5.47, 15.79, 5.85]}, {"room": "I.S. FEM / FRALDÁRIO", "floor": "pav2", "kind": "trocador", "x": 15.55, "z": 4.505, "sx": 0.8, "sz": 0.45, "y0": 0.0, "sy": 0.9, "color": "#8a6e4b", "xz": [15.15, 4.28, 15.95, 4.73]}, {"room": "I.S. MASC.", "floor": "pav2", "kind": "vaso", "x": 17.55, "z": 5.055, "sx": 0.38, "sz": 0.62, "y0": 0.0, "sy": 0.42, "color": "#e8e6e1", "xz": [17.36, 4.745, 17.74, 5.365]}, {"room": "I.S. MASC.", "floor": "pav2", "kind": "lavatorio", "x": 17.205, "z": 5.66, "sx": 0.48, "sz": 0.38, "y0": 0.75, "sy": 0.18, "color": "#e8e6e1", "xz": [16.965, 5.47, 17.445, 5.85]}];
+
+    const moveisGroup = new THREE.Group();
+    moveisGroup.name = 'moveis';
+    scene.add(moveisGroup);
+    function visMoveis() {
+      const fl = walk ? walk.floor : viewMode;
+      for (const o of moveisGroup.children) o.visible = o.userData.layer === fl;
+    }
+    function meshCaixa(sx, sy, sz, color) {
+      const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.72, metalness: 0.06 });
+      const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), mat);
+      m.castShadow = true; m.receiveShadow = true;
+      return m;
+    }
+    function buildMoveis() {
+      moveisGroup.clear();
+      for (const p of MOVEIS) {
+        const yf = Y[p.floor];
+        const m = meshCaixa(p.sx, p.sy, p.sz, p.color);
+        m.position.set(p.x, yf + p.y0 + p.sy / 2, -p.z);
+        m.userData = { layer: p.floor, isMovel: true, room: p.room, kind: p.kind, xz: p.xz };
+        m.name = 'movel-' + p.kind;
+        moveisGroup.add(m);
+        if (p.kind === 'cadeira' || p.kind === 'poltrona') {
+          const bh = p.kind === 'poltrona' ? 0.48 : 0.40;
+          const back = meshCaixa(p.sx, bh, 0.07, p.color);
+          back.position.set(p.x, yf + p.y0 + p.sy + bh / 2 - 0.02, -p.z - p.sz / 2 + 0.04);
+          back.userData = m.userData;
+          moveisGroup.add(back);
+        }
+      }
+      visMoveis();
+    }
+
+
+    window.__qaSetPos = (x, y, z) => {
+      if (!walk) startWalk('terreo');
+      camera.position.set(x, y, z);
+      aplicaOlhar(); renderFrame();
+      return window.__qaWalkInfo();
+    };
+    window.__qaTryMove = (dx, dz) => {
+      __qaColisao = false;
+      const before = camera.position.toArray().map(v => +v.toFixed(4));
+      tentaAndar(dx, dz);
+      if (walk) camera.position.y = Y[walk.floor] + EYE;
+      aplicaOlhar(); renderFrame();
+      const after = camera.position.toArray().map(v => +v.toFixed(4));
+      return { before, after, colisao: __qaColisao, dx: +(after[0]-before[0]).toFixed(4), dz: +(after[2]-before[2]).toFixed(4), y: after[1] };
+    };
+    window.__qaMoveis = (floor) => MOVEIS.filter(p => !floor || p.floor === floor).map(p => ({
+      room: p.room, kind: p.kind, x: p.x, z: p.z, sx: p.sx, sz: p.sz,
+      three: [p.x, +(Y[p.floor] + p.y0 + p.sy/2).toFixed(3), +(-p.z).toFixed(3)],
+      xz: p.xz
+    }));
+
     function resize() {
       camera.aspect = innerWidth / innerHeight;
       camera.updateProjectionMatrix();
@@ -1223,6 +1285,7 @@
       const ld = document.getElementById('loading');
       ld.style.opacity = 0;
       setTimeout(() => ld.remove(), 700);
+      buildMoveis();
       startWalk('terreo');
       window.__qaReady = true;
       requestAnimationFrame(loop);
